@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
 const root = path.resolve(__dirname, '../..');
-const destination = path.join(root, 'assets/images');
+const destination = path.join(root, 'Vayam-Website/public/assets/images');
 const images = [
   ['spices','1596040033229-a9821ebd058d',[640,1280]],
   ['rice','1586201375761-83865001e31c',[640,960]],
@@ -14,7 +14,7 @@ const images = [
 (async () => {
   const manifest = [];
   for (const [name,id,widths] of images) {
-    const local = path.join(root,'Vayam-Development/shared/images/main-'+name+'.jpg');
+    const local = path.join(root,'Vayam-Development/shared/images', 'main-'+name+'.jpg');
     const source = 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1400&q=88';
     let input;
     if (fs.existsSync(local)) input = fs.readFileSync(local);
@@ -31,6 +31,6 @@ const images = [
     }
     manifest.push({name,source,description:'Same photograph as the existing live site, resized and compressed without generative editing.',files});
   }
-  fs.writeFileSync(path.join(destination,'SOURCES.json'),JSON.stringify(manifest,null,2)+'\n');
+  fs.writeFileSync(path.join(root,'Vayam-Website/SOURCES.json'),JSON.stringify(manifest,null,2)+'\n');
   console.log(JSON.stringify(manifest));
 })().catch(error => {console.error(error.message);process.exitCode=1;});

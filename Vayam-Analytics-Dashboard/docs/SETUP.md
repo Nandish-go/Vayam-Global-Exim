@@ -18,7 +18,7 @@ Import a saved Vayam JSON report by file or **Paste report**. The session's repo
 
 Real GA4 and Search Console snapshots remain private local files in ignored storage. They are not public dashboard assets and do not refresh automatically. Demo figures are explicitly fictional. Reloading clears report data and Google tokens; display settings may remain.
 
-The free direct-GA4 connector, dedicated `vayam-analytics` Cloud project, Analytics Data API and OAuth web client are configured and the live owner connection is verified. Search Console continues through the existing combined Google report; the custom GA4 connector does not retrieve it. See [the 30 October checkpoint](CHECKPOINT-2026-10-30.md), [GOOGLE-CONNECTION.md](GOOGLE-CONNECTION.md) and the practical [dashboard guide](README.md).
+The free direct-GA4 connector, dedicated `vayam-analytics` Cloud project, Analytics Data API and OAuth web client are configured and the live owner connection is verified. Search Console continues through the existing combined Google report; the custom GA4 connector does not retrieve it. See [the 30 October checkpoint](checkpoints/CHECKPOINT-2026-10-30.md), [GOOGLE-CONNECTION.md](GOOGLE-CONNECTION.md) and the practical [dashboard guide](../README.md).
 
 The older setup and verification record below is preserved as historical context. Statements that the combined report's charts are still being built, or that the custom connector is only a future possibility, describe the earlier stage and are superseded by the verified connection status above.
 
@@ -74,7 +74,7 @@ The production URLs return 200. Current account tasks:
 
 ## Verification
 
-Run `node Vayam-Analytics-Dashboard/tests/analytics-gates.cjs` and `node Vayam-Analytics-Dashboard/tests/site-readiness.cjs`. Browser checks require Playwright and Microsoft Edge. `tests/production-browser.cjs` intercepts provider requests and checks consent, single page views, field-data boundaries, category photos and responsive layouts without sending test enquiries. `tests/browser-smoke.cjs` uses the development preview on port 8770 and tests all four candidates plus dashboard imports and comparisons. Local tests do not prove Google received production events.
+From the repository root, run `node tools/verify.cjs` for standard checks or `node tools/verify.cjs --browser` for the full suite. Browser checks require Playwright and Microsoft Edge. `tests/production-browser.cjs` intercepts provider requests and checks consent, single page views, field-data boundaries, category photos and responsive layouts without sending test enquiries. `tests/browser-smoke.cjs` starts an isolated local preview and tests all four candidates plus dashboard imports and comparisons. Local tests do not prove Google received production events.
 
 A separate, consented visit to the deployed website was visible in GA4 Realtime on 24 October: page_view, session_start, first_visit, section_view, scroll_depth and visible_time. That Germany visit was a verification visit, not a new buyer. No enquiry was submitted. Standard reports need processing time and will not recover visits from before installation.
 

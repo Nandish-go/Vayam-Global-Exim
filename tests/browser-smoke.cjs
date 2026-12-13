@@ -1,9 +1,11 @@
-// Run with the local preview server on PORT (8770 by default) and Playwright available.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const base='http://127.0.0.1:'+(process.env.PORT||8770);
+const {createPreview} = require('../tools/preview-main.cjs');
+const server = createPreview(true);
 (async()=>{
+ await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
+ const base = 'http://127.0.0.1:' + server.address().port;
  const browser=await chromium.launch({channel:'msedge',headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const external=[],errors=[];
@@ -11,8 +13,13 @@ const base='http://127.0.0.1:'+(process.env.PORT||8770);
    if(new URL(route.request().url()).origin===base)return route.continue();
    external.push(route.request().url());return route.abort();
  });
- const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
- const snapshots=path.resolve(__dirname,'../.local');fs.mkdirSync(snapshots,{recursive:true});
+ const page=await context.newPage();
+ page.setDefaultTimeout(7500);
+ page.on('pageerror',error=>errors.push(error.message));
+ page.on('response', res => {
+   if (res.status() >= 400 && res.url().startsWith(base)) errors.push(res.status() + ' ' + res.url());
+ });
+ const snapshots=path.resolve(__dirname,'../.local/qa');fs.mkdirSync(snapshots,{recursive:true});
  try{
    await page.goto(base+'/current/');
    await page.locator('h1').waitFor();
@@ -24,6 +31,10 @@ const base='http://127.0.0.1:'+(process.env.PORT||8770);
    await page.setViewportSize({width:390,height:844});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.screenshot({path:path.join(snapshots,'main-mobile.png')});
+   await page.locator('a[href="products/indian-spices/"]').click();
+   await page.locator('h1').waitFor();
+   assert.equal(new URL(page.url()).pathname, '/current/products/indian-spices/');
+   assert.equal(await page.locator('link[rel="stylesheet"][href="/current/assets/css/category.css"]').count(), 1);
    await page.goto(base+'/current/?analytics_preview=1');
    await page.locator('[data-product]').first().click();
    await page.locator('#name').fill('Browser QA');
@@ -67,30 +78,47 @@ const base='http://127.0.0.1:'+(process.env.PORT||8770);
      if(variant==='trade')await page.screenshot({path:path.join(snapshots,'trade-desktop.png')});
    }
    await page.goto(base+'/dashboard/');
-   assert.ok((await page.locator('#mode-banner').innerText()).includes('NO REPORT LOADED'));
-   assert.equal(await page.locator('#metric-visitors').innerText(),'—');
-   await page.locator('#reset-demo').click();
-   assert.ok((await page.locator('#mode-banner').innerText()).includes('ILLUSTRATIVE DATA'));
-   assert.notEqual(await page.locator('#metric-visitors').innerText(),'—');
-   const report={schemaVersion:1,label:'QA current period',summary:{visitors:300,visits:400,productInterest:20,handoffs:0},trend:[],countries:[],sources:[],cities:[],products:[],sections:[],funnel:[]};
-   await page.locator('#import-file').setInputFiles({name:'qa-current.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(report))});
-   assert.equal(await page.locator('#metric-visitors').innerText(),'300');
-   const previous={...report,label:'QA prior period',summary:{visitors:400,visits:200,productInterest:0,handoffs:0}};
-   await page.locator('#compare-file').setInputFiles({name:'qa-previous.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(previous))});
-   await page.locator('#comparison-results').waitFor({state:'visible'});
-   const comparison=await page.locator('#comparison-results').innerText();
-   assert.ok(comparison.includes('100 fewer · -25.0%'));
-   assert.ok(comparison.includes('+200 · 100.0%'));
-   assert.ok(comparison.includes('+20 · no prior baseline'));
-   assert.ok(comparison.includes('0 · no change'));
+   const badge = page.locator('#data-badge');
+   const users = page.locator('[data-metric="users"] strong');
+   await page.locator('#custom-mode').click();
+   assert.equal(await badge.innerText(), 'AWAITING DATA');
+   assert.equal(await users.innerText(), '—');
+   await page.locator('#sample-button').click();
+   assert.equal(await badge.innerText(), 'FICTIONAL DEMO');
+   assert.notEqual(await users.innerText(), '—');
+
+   // Dated, fictional reports from the same source can be compared.
+   function fixture(date, users, sessions, productInterest) {
+     return {
+       schemaVersion: 2, label: 'Preview ' + date,
+       source: {name: 'Example', property: 'fixture', kind: 'import'},
+       period: {start: date, end: date, timeZone: 'Asia/Kolkata'},
+       metrics: {users, sessions, views:null, engagedSessions:null, productInterest,
+         handoffs:0, searchClicks:null, searchImpressions:null},
+       daily: [], breakdowns: {}, notes: []
+     };
+   }
+   const upload = (id, data) => page.locator(id).setInputFiles({
+     name: 'fixture.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data))
+   });
+   await upload('#import-file', fixture('2026-10-24', 300, 400, 20));
+   await page.locator('#source-title').filter({hasText:'Preview 2026-10-24'}).waitFor();
+   assert.equal(await users.innerText(), '300');
+   await upload('#compare-file', fixture('2026-10-23', 400, 200, 0));
+   await page.locator('#comparison-results .comparison-card').first().waitFor();
+   const comparison = await page.locator('#comparison-results').textContent();
+   for (const result of ['−100', '-25.0%', '+200', '+100.0%', 'No prior baseline', 'Both periods recorded zero']) {
+     assert.ok(comparison.includes(result), result + ' missing from ' + comparison);
+   }
    await page.locator('#clear-comparison').click();
-   assert.ok(await page.locator('#comparison-results').isHidden());
+   assert.ok(await page.locator('#comparison-panel').isHidden());
    await page.reload();
-   assert.equal(await page.locator('#metric-visitors').innerText(),'—');
-   await page.locator('#reset-demo').click();
-   await page.locator('#import-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"schemaVersion":1}')});
-   assert.ok((await page.locator('#import-status').innerText()).includes('Report not loaded'));
-   assert.ok((await page.locator('#mode-banner').innerText()).includes('ILLUSTRATIVE DATA'));
+   await page.locator('#custom-mode').click();
+   assert.equal(await users.innerText(), '—');
+   await page.locator('#sample-button').click();
+   await upload('#import-file', {schemaVersion: 1});
+   await page.locator('#message').filter({hasText:'previous display has been kept'}).waitFor();
+   assert.equal(await badge.innerText(), 'FICTIONAL DEMO');
    assert.equal((await page.request.get(base+'/dashboard/private-reports/secret.json')).status(),404);
    assert.equal((await page.request.get(base+'/current/.git/config')).status(),404);
    assert.equal((await page.request.get(base+'/current/Vayam-Analytics-Dashboard/tests/analytics-gates.cjs')).status(),404);
@@ -99,4 +127,4 @@ const base='http://127.0.0.1:'+(process.env.PORT||8770);
    console.log('Browser checks passed: main-site draft and event trace, four designs at four widths, quantity restoration, category reset, dashboard imports, private-path rejection, no external analytics.');
    console.log('Screenshots: '+snapshots);
  }finally{await browser.close();}
-})().catch(error=>{console.error(error);process.exitCode=1;});
+})().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>server.close());

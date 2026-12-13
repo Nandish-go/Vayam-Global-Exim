@@ -1,6 +1,6 @@
 # Sources and editing guide
 
-This folder contains exactly four active website candidates, a shared source set, and the tools needed to rebuild and verify them. The root `../index.html` is the proposed technical update for the original business website on the development branch. `baseline/index.html` and `templates/live-main.txt` are frozen comparison/build references; they are not alternate development designs.
+This folder contains exactly four active website candidates, a shared source set, and the tools needed to rebuild and verify them. The homepage `../Vayam-Website/public/index.html` is the editable business website on the source branch. `baseline/index.html` and `templates/live-main.txt` are frozen comparison/build references; they are not alternate development designs.
 
 | Purpose | Edit here |
 |---|---|
@@ -14,7 +14,7 @@ This folder contains exactly four active website candidates, a shared source set
 | Development analytics | `shared/analytics.js`, `shared/config.js` — external measurement remains disabled |
 | Review studio and comparison | `tools/review-build.cjs`, `shared/review.js`, `shared/review.css` |
 | Attribution and image review | `tools/credits-build.cjs`, `tools/image-review.cjs`, `shared/main-image-sources.json` |
-| Separate analytics prototype | `../Vayam-Analytics-Dashboard/` |
+| Analytics Studio | `../Vayam-Analytics-Dashboard/` |
 
 After source edits, run `node tools/build.cjs` and `node tests/verify.cjs` from this folder. The build generates the four candidate `index.html` files, `shared/catalogue.js`, `shared/business.js`, `shared/markets.js`, `shared/widgets.css`, and the studio/comparison/credit/image-review pages. Edit the sources, not those generated files. Runtime scripts and theme CSS are served directly. The privacy draft is maintained in `privacy.html`.
 

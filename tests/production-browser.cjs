@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'../..');
+const root=require('../tools/site-files.cjs').dist;
 const mime={'.html':'text/html','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg'};
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});
@@ -14,7 +14,7 @@ const mime={'.html':'text/html','.css':'text/css','.js':'application/javascript'
   await route.fulfill({contentType:mime[path.extname(p)]||'text/plain',body:fs.readFileSync(p)});
  });
  const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
- const out=path.join(__dirname,'../.local');fs.mkdirSync(out,{recursive:true});
+ const out=path.join(__dirname,'../.local/qa');fs.mkdirSync(out,{recursive:true});
  try{
   await page.goto('https://vayam-global.com/');
   await page.locator('.vayam-consent').waitFor();

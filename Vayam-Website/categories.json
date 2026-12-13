@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "indian-spices",
+    "name": "Indian spices, powders and masalas",
+    "image": "spices",
+    "group": "Whole spices, powders and masalas",
+    "intro": "Source whole spices, ground spices and spice blends against a clear product specification. Vayam Global Exim coordinates buyer-led sourcing from Bengaluru, India.",
+    "examples": [
+      "Green cardamom",
+      "Black pepper",
+      "Cumin",
+      "Coriander",
+      "Chilli",
+      "Masalas"
+    ],
+    "questions": [
+      "Which spice and form do you need: whole, ground or a blend?",
+      "What grade, size, colour or laboratory parameters matter to your application?",
+      "What pack size, total quantity and destination should the quotation cover?"
+    ],
+    "detail": "For a whole-spice enquiry, identify the variety and grade you need. For powders or masalas, specify the intended use, blend requirements and packaging. If testing or samples are required, include that in the initial brief so it can be discussed before an order is confirmed."
+  },
+  {
+    "slug": "rice-pulses-grains",
+    "name": "Rice, pulses and grains from India",
+    "image": "rice",
+    "group": "Rice, pulses and grains",
+    "intro": "Discuss rice, pulses, lentils, millets and flour requirements with Vayam Global Exim. Sourcing is assessed around variety, processing, quantity, packing and destination.",
+    "examples": [
+      "Basmati rice",
+      "Sona Masoori rice",
+      "Pulses",
+      "Lentils",
+      "Millets",
+      "Flours"
+    ],
+    "questions": [
+      "Which variety and processing specification do you require?",
+      "Are you sourcing bulk ingredients or retail-sized packs?",
+      "What total quantity, destination and delivery timeframe should be assessed?"
+    ],
+    "detail": "For rice, include the variety, processing type and any grain-length or broken-grain requirement. For pulses and grains, state the product, whole or split form and any cleaning or grading requirements. These details make supplier and packing comparisons more useful."
+  },
+  {
+    "slug": "indian-packaged-foods",
+    "name": "Packaged Indian foods and grocery sourcing",
+    "image": "grocery",
+    "group": "Packaged Indian foods",
+    "intro": "Build a sourcing enquiry for selected Indian packaged foods and grocery products. Vayam assesses supplier readiness, shelf life, pack formats and destination requirements for each request.",
+    "examples": [
+      "Snacks",
+      "Pickles",
+      "Instant mixes",
+      "Ready-to-cook foods",
+      "Selected grocery products"
+    ],
+    "questions": [
+      "Do you need a particular brand, product type or an alternative?",
+      "Which retail pack sizes and carton quantities do you require?",
+      "What minimum remaining shelf life and labelling requirements apply?"
+    ],
+    "detail": "Send a product list with pack sizes and quantities. Where a brand is specified, availability and supplier authorisation must be checked for the intended transaction. Destination-specific ingredients, labels and shelf-life requirements should be stated before a quotation is finalised."
+  },
+  {
+    "slug": "private-label-food",
+    "name": "Private-label food and buyer-specific packs",
+    "image": "packing",
+    "group": "Private label and buyer-specific packs",
+    "intro": "Explore buyer-specific packaging and private-label sourcing with Vayam Global Exim. Product, pack format, labelling and commercial feasibility are assessed together.",
+    "examples": [
+      "Buyer branding",
+      "Pack formats",
+      "Labelling direction",
+      "Repeat sourcing"
+    ],
+    "questions": [
+      "What product and target pack size are you considering?",
+      "Do you have artwork and a destination-specific labelling brief?",
+      "What initial quantity and repeat-order forecast can you share?"
+    ],
+    "detail": "A buyer programme starts with the product specification and expected volume. Packaging material, artwork responsibilities, label information, sample approval and lead time need to be agreed before production. Minimum quantities and feasibility vary by supplier, product and packaging format."
+  },
+  {
+    "slug": "mixed-product-sourcing",
+    "name": "Mixed-product food sourcing from India",
+    "image": "warehouse",
+    "group": "Mixed-product and consolidated sourcing",
+    "intro": "Discuss a multi-product requirement with Vayam Global Exim. We evaluate sourcing and possible consolidation around individual products, minimum quantities, packing compatibility and shipment planning.",
+    "examples": [
+      "Multi-product lists",
+      "Wholesale requirements",
+      "Distribution ranges",
+      "Consolidated enquiries"
+    ],
+    "questions": [
+      "Which products, specifications and quantities belong in your list?",
+      "Are all items intended for the same destination and shipment window?",
+      "Which packing, storage or documentation constraints must be considered?"
+    ],
+    "detail": "A mixed-product enquiry is easier to assess when each line includes a specification, pack size and quantity. Supplier availability and minimum quantities are checked separately. Combining items into a shipment depends on timing, packing compatibility and the requirements of the destination."
+  }
+]

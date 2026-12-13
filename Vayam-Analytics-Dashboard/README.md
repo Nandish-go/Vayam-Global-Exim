@@ -39,7 +39,7 @@ Only display preferences are remembered on this device. Imported reports, the re
 
 The direct connector is **live and verified as of 30 October 2026**. The owner's Google sign-in and read-only approval succeeded on the deployed dashboard, and a real GA4 report for **2–29 October 2026** loaded without errors. No private counts or report contents are included in the public source.
 
-The connector uses the free GA4 Analytics Data API, Google's browser sign-in library and the `analytics.readonly` scope for property **560596894**. The owner-approved `vayam-analytics` Cloud project, Data API and web client are configured, and the public client identifier is prefilled. The Google application remains in Testing for the authorised owner. Billing was left untouched; no paid trial or billing activation was used. See [the 30 October checkpoint](CHECKPOINT-2026-10-30.md) for the verification record and [GOOGLE-CONNECTION.md](GOOGLE-CONNECTION.md) for setup and maintenance instructions.
+The connector uses the free GA4 Analytics Data API, Google's browser sign-in library and the `analytics.readonly` scope for property **560596894**. The owner-approved `vayam-analytics` Cloud project, Data API and web client are configured, and the public client identifier is prefilled. The Google application remains in Testing for the authorised owner. Billing was left untouched; no paid trial or billing activation was used. See [the 30 October checkpoint](docs/checkpoints/CHECKPOINT-2026-10-30.md) for the verification record and [GOOGLE-CONNECTION.md](docs/GOOGLE-CONNECTION.md) for setup and maintenance instructions.
 
 Use the public OAuth Client ID only. Never enter or commit a client secret, service-account key, password or access token. The connector holds short-lived access in memory and requests data directly from Google's API. It does not require a paid server, a paid trial or billing activation; Google API quotas apply.
 
@@ -55,13 +55,11 @@ Analytics records measured activity after installation and visitor consent; olde
 
 ## Files and local review
 
-- `index.html`, `dashboard.js`, `style.css`: the two dashboard modes, controls and responsive interface.
-- `report-engine.js`: schema-version-2 validation, date selection, compatible comparisons, insights and CSV export. Older version-1 reports are accepted as undated/unverified imports; their dates are not invented.
-- `google-connector.js`: direct GA4 read-only connector and in-memory access handling.
-- `report-schema.js`, `sample-data.js`: retained legacy validation and explicitly fictional sample source.
-- `integration/`: existing production consent, configuration, sanitized events and Clarity integration. Trial designs and the dashboard remain excluded from production tracking.
-- `tools/preview-main.cjs`: local preview. From the repository root run `node Vayam-Analytics-Dashboard/tools/preview-main.cjs`, then open `http://127.0.0.1:8771/Vayam-Analytics-Dashboard/`.
-- `tests/report-engine.cjs`, `tests/google-connector.cjs`: reporting and connector checks. Provider/production checks remain in `tests/analytics-gates.cjs` and `tests/site-readiness.cjs`; browser checks require their documented environment.
-- `SETUP.md`, `GOOGLE-CONNECTION.md`: account steps and measurement definitions. The [30 October checkpoint](CHECKPOINT-2026-10-30.md) records the verified direct connection. The [28 October checkpoint](CHECKPOINT-2026-10-28.md) and [25 October checkpoint](CHECKPOINT-2026-10-25.md) preserve earlier release history; their progress statements describe those dates.
+- `public/` contains the dashboard page, scripts, styles and logo. The browser reads the report engine and Google connector before starting the dashboard.
+- `public/report-engine.js` validates reports, selects periods, compares compatible reports and creates exports. It converts version 1 reports without inventing dates or a verified source. `public/report-schema.js` remains available for legacy clients.
+- `public/integration/` contains the consent and event scripts loaded by the business website. Production URLs keep the same spelling and case.
+- `tests/` covers consent gates, the report engine and a simulated Google connector. Cross-site checks live in the repository's `tests/` folder.
+- From the repository root, run `node tools/preview-main.cjs` and open [Analytics Studio](http://127.0.0.1:8771/Vayam-Analytics-Dashboard/). Use [the width preview](http://127.0.0.1:8771/Vayam-Analytics-Dashboard/tools/responsive-check.html) for phone layouts.
+- [Setup](docs/SETUP.md) and [Google connection](docs/GOOGLE-CONNECTION.md) describe integration and measurement. The [checkpoint archive](docs/checkpoints/) preserves the historical notes and paths used on those dates.
 
 Private snapshots, report exports and screenshots belong in ignored `.local/` or `private-reports/` storage, or outside the repository. They must never be pushed as public assets. No private report is embedded in the committed source.

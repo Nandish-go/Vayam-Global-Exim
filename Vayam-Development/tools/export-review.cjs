@@ -28,9 +28,9 @@ function copy(from, to) {
 fs.mkdirSync(publicRoot, {recursive: true});
 for (const name of ['index.html','responsive.html','privacy.html','credits.html','image-review.html',
   'classic','refined','signature','trade','baseline','shared']) copy(path.join(source,name),path.join(publicRoot,name));
-const dashboard = path.join(repository,'Vayam-Analytics-Dashboard');
-for (const name of ['index.html','style.css','dashboard.js','report-schema.js','sample-data.js','assets'])
-  copy(path.join(dashboard,name),path.join(publicRoot,'dashboard',name));
+const { analytics, dashboardFiles } = require('../../tools/site-files.cjs');
+for (const name of dashboardFiles)
+  copy(path.join(analytics,name),path.join(publicRoot,'dashboard',name));
 const studio = path.join(publicRoot,'index.html');
 fs.writeFileSync(studio,fs.readFileSync(studio,'utf8').replace('Local development collection','Shared design review'),'utf8');
 fs.writeFileSync(path.join(publicRoot,'robots.txt'),'User-agent: *\nAllow: /\n# HTML pages carry noindex; crawlers must read that directive.\n','utf8');
@@ -43,6 +43,6 @@ const commit = execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:
 fs.writeFileSync(path.join(destination,'README.md'),
   '# Vayam shared design review\n\nGenerated from the single working repository at '+repository+
   ', source commit '+commit+'.\n\nThis is a publishing snapshot, not an additional development checkout. '+
-  'Only the review pages, four candidates, baseline, shared public assets and fictional dashboard are included. '+
+  'Only the review pages, four candidates, baseline, shared public assets and dashboard interface are included. Private reports are excluded. '+
   'Analytics remains disabled. No GitHub push or production website change is made by the exporter.\n','utf8');
 console.log(JSON.stringify({publishing_cache:destination,static_directory:publicRoot,files:count,source_commit:commit}));

@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const engine = require('../report-engine.js');
+const engine = require('../public/report-engine.js');
 const fixture = () => ({schemaVersion:2,label:'Checked test fixture',source:{name:'GA4',property:'560596894',kind:'import',capturedAt:'2026-10-29T12:00:00Z'},period:{start:'2026-10-24',end:'2026-10-27',timeZone:'Asia/Kolkata'},metrics:{users:6,sessions:10,views:13,engagedSessions:9,productInterest:null,handoffs:0,searchClicks:21,searchImpressions:144},daily:[{date:'2026-10-24',users:2,sessions:2,views:3,handoffs:0},{date:'2026-10-25',users:3,sessions:3,views:4,handoffs:0},{date:'2026-10-26',users:3,sessions:3,views:4,handoffs:0},{date:'2026-10-27',users:2,sessions:2,views:2,handoffs:0}],breakdowns:{countries:[{name:'India',value:4,metric:'sessions'}]},notes:['Contains a small amount of verification traffic.']});
 const valid = engine.validate(fixture());
 assert.equal(valid.metrics.productInterest,null);
@@ -31,5 +31,5 @@ const csv=engine.toCSV(fixture());assert.ok(csv.includes('"productInterest",""')
 const formula=fixture();formula.breakdowns.queries=[{name:'=HYPERLINK("fake")',value:1,metric:'searchClicks'}];assert.ok(engine.toCSV(formula,{type:'queries'}).includes('"\'=HYPERLINK(""fake"")"'));
 assert.throws(()=>engine.toCSV(fixture(),{type:'unknown'}));
 const legacy={schemaVersion:1,label:'Legacy example',summary:{visitors:10,visits:20,productInterest:3,handoffs:0},trend:[[1,10,0]],countries:[],sources:[],cities:[],products:[],sections:[],funnel:[]};const converted=engine.validate(legacy);assert.equal(converted.period,null);assert.equal(converted.metrics.sessions,20);assert.equal(converted.source.property,'unverified');assert.throws(()=>engine.selectPeriod(converted,'2026-10-24','2026-10-27'));
-const vm=require('node:vm'),fs=require('node:fs');const browserContext={window:{},Intl,Date};vm.runInNewContext(fs.readFileSync(require.resolve('../report-engine.js'),'utf8'),browserContext);assert.equal(typeof browserContext.window.VayamAnalytics.validate,'function');assert.equal(browserContext.window.VayamAnalytics.days({start:'2026-10-01',end:'2026-10-31'}),31);
+const vm=require('node:vm'),fs=require('node:fs');const browserContext={window:{},Intl,Date};vm.runInNewContext(fs.readFileSync(require.resolve('../public/report-engine.js'),'utf8'),browserContext);assert.equal(typeof browserContext.window.VayamAnalytics.validate,'function');assert.equal(browserContext.window.VayamAnalytics.days({start:'2026-10-01',end:'2026-10-31'}),31);
 console.log('Report engine passed: missing data, dates, exact periods, unique users, safe comparisons, rates, exports and legacy validation.');

@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const root=path.resolve(__dirname,'../..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const validate=require('../report-schema.js').validate;
-const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../sample-data.js'),'utf8'),context);
+const root=require('../tools/site-files.cjs').dist,html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const validate=require('../Vayam-Analytics-Dashboard/public/report-engine.js').validate;
+const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'Vayam-Analytics-Dashboard/sample-data.js'),'utf8'),context);
 const sample=JSON.parse(JSON.stringify(context.window.VAYAM_DASHBOARD_SAMPLE));
-assert.equal(validate(sample),sample);
+assert.equal(validate(sample).metrics.users,sample.summary.visitors);
 for(const change of [r=>r.cities.push(null),r=>r.summary.visitors=-1,r=>r.summary.visits='10',r=>r.trend.push([1,2,3]),r=>r.funnel[0].count=Infinity]){
  const invalid=structuredClone(sample);change(invalid);assert.throws(()=>validate(invalid));
 }
@@ -36,7 +36,7 @@ for(const url of urls){
  }
 }
 assert.ok(fs.readFileSync(path.join(root,'robots.txt'),'utf8').includes('Sitemap: https://vayam-global.com/sitemap.xml'));
-const config={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../integration/analytics-config.js'),'utf8'),config);
+const config={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'Vayam-Analytics-Dashboard/integration/analytics-config.js'),'utf8'),config);
 assert.equal(config.window.VAYAM_ANALYTICS_CONFIG.enabled,false);
 assert.equal(config.window.VAYAM_ANALYTICS_CONFIG.ga4Enabled,true);
 assert.equal(config.window.VAYAM_ANALYTICS_CONFIG.ga4MeasurementId,'G-SB6RL77QJ4');

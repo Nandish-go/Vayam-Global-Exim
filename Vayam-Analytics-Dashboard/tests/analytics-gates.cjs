@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'integration', 'analytics.js'), 'utf8');
-const schema = fs.readFileSync(path.join(__dirname, '..', 'integration', 'measurement-schema.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../public', 'integration', 'analytics.js'), 'utf8');
+const schema = fs.readFileSync(path.join(__dirname, '../public', 'integration', 'measurement-schema.js'), 'utf8');
 const goodWebsiteId = '94db1cb1-74f4-4a40-ad6c-962362670409';
 
 function run({host = 'vayam-global.com', protocol = 'https:', enabled = false,

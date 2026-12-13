@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const {createConnector, PROPERTY, SCOPE} = require('../google-connector.js');
-const engine = require('../report-engine.js');
+const {createConnector, PROPERTY, SCOPE} = require('../public/google-connector.js');
+const engine = require('../public/report-engine.js');
 
 const CLIENT_ID = '123456789012-testclient.apps.googleusercontent.com';
 const PERIOD = {start: '2026-10-01', end: '2026-10-28'};

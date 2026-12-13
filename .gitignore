@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 node_modules/
-Vayam-Analytics-Dashboard/private-reports/
-Vayam-Analytics-Dashboard/.local/
+private-reports/
+.local/
 *.log
+
+# Generated website and computer-specific workspace files
+/dist/
+*.code-workspace

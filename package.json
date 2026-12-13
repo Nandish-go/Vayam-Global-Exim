@@ -1,0 +1,18 @@
+{
+  "name": "vayam-global-exim",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "preview": "node tools/preview-main.cjs",
+    "studio": "node Vayam-Development/preview.cjs",
+    "test": "node tools/verify.cjs",
+    "test:browser": "node tools/verify.cjs --browser"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1",
+    "sharp": "^0.35.5"
+  }
+}
