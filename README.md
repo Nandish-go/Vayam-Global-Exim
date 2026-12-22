@@ -10,6 +10,7 @@ This branch is the editable source for the [business site](https://vayam-global.
 | Edit product descriptions, examples and questions | [categories.json](Vayam-Website/categories.json) |
 | Work on reports, charts, Google imports or consent | [Vayam-Analytics-Dashboard](Vayam-Analytics-Dashboard/README.md) |
 | Compare Classic, Refined, Signature and Trade | [Vayam-Development](Vayam-Development/README.md) |
+| Check company contact details across public pages and previews | [Business details](Vayam-Development/shared/business.json) and [consistency tests](tests/business.cjs) |
 | Change how files map to public URLs | [tools/site-files.cjs](tools/site-files.cjs) |
 | Run integration checks across the projects | [tests](tests/) and [tools/verify.cjs](tools/verify.cjs) |
 
@@ -31,6 +32,12 @@ Run these commands from the repository root or use the corresponding VS Code tas
 | `node tools/verify.cjs --browser` | Include offline browser checks with synthetic data and intercepted provider requests |
 
 Run the build after changing category copy. Verification detects stale generated pages before it stages a release. Stop a preview with Ctrl+C.
+
+## Verification before a release
+
+The [source workflow](.github/workflows/verify.yml) runs the dependency-free checks on pull requests and selected source branches. It has read access and no publishing step. Run `node tools/verify.cjs --browser` locally before preparing a release. This also covers the enquiry form, dashboard imports, comparison reports and the production consent flow.
+
+The public build uses [site-files.cjs](tools/site-files.cjs). The design export has its own [list of public review files](Vayam-Development/tools/review-files.json). Include new preview assets in that list. Check any unexpected paths flagged in an existing export directory before proceeding.
 
 ## Release boundary
 

@@ -10,6 +10,9 @@ function setupEnquiry() {
   });
 
   const form = document.getElementById('enquiry-form');
+  // Keep the form destinations identical to the visible contact links.
+  const whatsapp = document.getElementById('contact-whatsapp').href;
+  const email = document.getElementById('contact-email').href;
 
   function createEnquiryReference(){
     const now = new Date();
@@ -57,7 +60,7 @@ Thank you. I look forward to discussing this requirement with you.
     if(!form.reportValidity()) return;
 
     window.open(
-      'https://wa.me/918660720580?text=' + encodeURIComponent(messageText()),
+      whatsapp + '?text=' + encodeURIComponent(messageText()),
       '_blank',
       'noopener'
     );
@@ -67,7 +70,7 @@ Thank you. I look forward to discussing this requirement with you.
     if(!form.reportValidity()) return;
 
     location.href =
-      'mailto:info@vayam-global.com?subject=' +
+      email + '?subject=' +
       encodeURIComponent(`[${enquiryReference}] Sourcing enquiry - ${product.value.trim()}`) +
       '&body=' +
       encodeURIComponent(messageText());

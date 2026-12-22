@@ -11,26 +11,29 @@ if (!destination || destination === repository || destination.startsWith(reposit
   throw new Error('Pass an absolute publishing-cache directory outside the working repository.');
 }
 const publicRoot = path.join(destination, 'dist');
-const extensions = new Set(['.html','.css','.js','.json','.jpg','.jpeg','.webp','.png','.svg','.ttf','.txt']);
-let count = 0;
-function copy(from, to) {
-  const info = fs.lstatSync(from);
-  if (info.isSymbolicLink()) throw new Error('Publishing input must not contain symbolic links.');
-  if (info.isDirectory()) {
-    fs.mkdirSync(to, {recursive: true});
-    for (const name of fs.readdirSync(from)) if (!name.startsWith('.')) copy(path.join(from,name),path.join(to,name));
-  } else if (info.isFile() && extensions.has(path.extname(from).toLowerCase())) {
-    fs.mkdirSync(path.dirname(to), {recursive: true});
-    fs.copyFileSync(from,to);
-    count++;
+const { analytics, dashboardFiles, reviewFiles } = require('../../tools/site-files.cjs');
+const inputs = new Map([...reviewFiles].map(name => [name, path.join(source, name)]));
+for (const name of dashboardFiles) inputs.set('dashboard/' + name, path.join(analytics, name));
+
+// Reject stale files before writing. Retain them for the owner to review.
+fs.mkdirSync(publicRoot, {recursive:true});
+if (fs.lstatSync(publicRoot).isSymbolicLink()) throw Error('Use a regular review directory.');
+for (const name of fs.readdirSync(publicRoot, {recursive:true})) {
+  const stat = fs.lstatSync(path.join(publicRoot, name));
+  const relative = name.split(path.sep).join('/');
+  if (stat.isSymbolicLink() || (!stat.isDirectory() && relative !== 'robots.txt' && !inputs.has(relative))) {
+    throw Error('Unexpected review path. Inspect it before exporting: ' + name);
   }
 }
-fs.mkdirSync(publicRoot, {recursive: true});
-for (const name of ['index.html','responsive.html','privacy.html','credits.html','image-review.html',
-  'classic','refined','signature','trade','baseline','shared']) copy(path.join(source,name),path.join(publicRoot,name));
-const { analytics, dashboardFiles } = require('../../tools/site-files.cjs');
-for (const name of dashboardFiles)
-  copy(path.join(analytics,name),path.join(publicRoot,'dashboard',name));
+for (const file of inputs.values()) {
+  if (fs.realpathSync(file) !== file || !fs.statSync(file).isFile()) throw Error('Check review input ' + file);
+}
+for (const [name, file] of inputs) {
+  const target = path.join(publicRoot, name);
+  fs.mkdirSync(path.dirname(target), {recursive:true});
+  fs.copyFileSync(file, target);
+}
+const count = inputs.size;
 const studio = path.join(publicRoot,'index.html');
 fs.writeFileSync(studio,fs.readFileSync(studio,'utf8').replace('Local development collection','Shared design review'),'utf8');
 fs.writeFileSync(path.join(publicRoot,'robots.txt'),'User-agent: *\nAllow: /\n# HTML pages carry noindex; crawlers must read that directive.\n','utf8');

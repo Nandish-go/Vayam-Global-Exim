@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  files, designs, analytics, dashboardPath, dashboardFiles
+  files, designs, reviewFiles, analytics, dashboardPath, dashboardFiles
 } = require('./site-files.cjs');
 
 const types = {
@@ -23,9 +23,7 @@ function resolvePage(url, studio) {
     if (dashboardFiles.includes(file)) return path.join(analytics, file);
     return;
   }
-  if (/^\/(?:(?:classic|refined|signature|trade|baseline)\/(?:index\.html|theme\.css)|shared\/[\w./-]+|(?:index|privacy|responsive|credits|image-review)\.html)$/.test(name)) {
-    return path.join(designs, name);
-  }
+  if (reviewFiles.has(name.slice(1))) return path.join(designs, name.slice(1));
 }
 
 function createPreview(studio = false) {

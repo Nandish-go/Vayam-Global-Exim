@@ -7,6 +7,8 @@ const checks = [
   ['tools/build.cjs'],
   ['tests/layout.cjs'],
   ['tests/site-readiness.cjs'],
+  ['tests/business.cjs'],
+  ['tests/images.cjs'],
   ...['analytics-gates', 'report-engine', 'google-connector'].map(name => [dashboardPath + '/tests/' + name + '.cjs']),
   ['Vayam-Development/tests/verify.cjs']
 ];

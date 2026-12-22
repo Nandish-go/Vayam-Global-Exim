@@ -56,7 +56,8 @@ Analytics records measured activity after installation and visitor consent; olde
 ## Files and local review
 
 - `public/` contains the dashboard page, scripts, styles and logo. The browser reads the report engine and Google connector before starting the dashboard.
-- `public/report-engine.js` validates reports, selects periods, compares compatible reports and creates exports. It converts version 1 reports without inventing dates or a verified source. `public/report-schema.js` remains available for legacy clients.
+- `public/report-validation.js` validates imported data and converts version 1 reports while preserving unknown dates and sources. Load it before `public/report-engine.js`, which selects periods, compares compatible reports and creates exports. Node callers can still require the engine directly. `public/report-schema.js` remains available for legacy clients.
+- `public/dashboard-views.js` draws charts, breakdowns, comparisons and insights. Load it before `public/dashboard.js`, which handles the current report, user actions, preferences and provider connection.
 - `public/integration/` contains the consent and event scripts loaded by the business website. Production URLs keep the same spelling and case.
 - `tests/` covers consent gates, the report engine and a simulated Google connector. Cross-site checks live in the repository's `tests/` folder.
 - From the repository root, run `node tools/preview-main.cjs` and open [Analytics Studio](http://127.0.0.1:8771/Vayam-Analytics-Dashboard/). Use [the width preview](http://127.0.0.1:8771/Vayam-Analytics-Dashboard/tools/responsive-check.html) for phone layouts.

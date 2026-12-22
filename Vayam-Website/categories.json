@@ -3,6 +3,7 @@
     "slug": "indian-spices",
     "name": "Indian spices, powders and masalas",
     "image": "spices",
+    "imageHeight": 427,
     "group": "Whole spices, powders and masalas",
     "intro": "Source whole spices, ground spices and spice blends against a clear product specification. Vayam Global Exim coordinates buyer-led sourcing from Bengaluru, India.",
     "examples": [
@@ -24,6 +25,7 @@
     "slug": "rice-pulses-grains",
     "name": "Rice, pulses and grains from India",
     "image": "rice",
+    "imageHeight": 427,
     "group": "Rice, pulses and grains",
     "intro": "Discuss rice, pulses, lentils, millets and flour requirements with Vayam Global Exim. Sourcing is assessed around variety, processing, quantity, packing and destination.",
     "examples": [
@@ -45,6 +47,7 @@
     "slug": "indian-packaged-foods",
     "name": "Packaged Indian foods and grocery sourcing",
     "image": "grocery",
+    "imageHeight": 480,
     "group": "Packaged Indian foods",
     "intro": "Build a sourcing enquiry for selected Indian packaged foods and grocery products. Vayam assesses supplier readiness, shelf life, pack formats and destination requirements for each request.",
     "examples": [
@@ -65,6 +68,7 @@
     "slug": "private-label-food",
     "name": "Private-label food and buyer-specific packs",
     "image": "packing",
+    "imageHeight": 427,
     "group": "Private label and buyer-specific packs",
     "intro": "Explore buyer-specific packaging and private-label sourcing with Vayam Global Exim. Product, pack format, labelling and commercial feasibility are assessed together.",
     "examples": [
@@ -84,6 +88,7 @@
     "slug": "mixed-product-sourcing",
     "name": "Mixed-product food sourcing from India",
     "image": "warehouse",
+    "imageHeight": 853,
     "group": "Mixed-product and consolidated sourcing",
     "intro": "Discuss a multi-product requirement with Vayam Global Exim. We evaluate sourcing and possible consolidation around individual products, minimum quantities, packing compatibility and shipment planning.",
     "examples": [

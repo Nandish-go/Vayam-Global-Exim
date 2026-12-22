@@ -1,4 +1,6 @@
 // Business copy lives in categories.json. This template renders one product page.
+const business = require('../../Vayam-Development/shared/business.json');
+const telephone = business.phone.replaceAll(' ', '');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 module.exports = function renderCategory(c, categories, url) {
@@ -13,7 +15,7 @@ module.exports = function renderCategory(c, categories, url) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          {'@type': 'ListItem', position: 1, name: 'Vayam Global Exim', item: 'https://vayam-global.com/'},
+          {'@type': 'ListItem', position: 1, name: business.company, item: 'https://vayam-global.com/'},
           {'@type': 'ListItem', position: 2, name: c.name, item: url}
         ]
       }
@@ -27,12 +29,12 @@ module.exports = function renderCategory(c, categories, url) {
     `<meta name="viewport" content="width=device-width,initial-scale=1">`,
     `<meta name="robots" content="index,follow,max-image-preview:large">`,
     `<meta name="referrer" content="strict-origin-when-cross-origin">`,
-    `<title>${escape(c.name)} | Vayam Global Exim</title>`,
+    `<title>${escape(c.name)} | ${escape(business.company)}</title>`,
     `<meta name="description" content="${escape(c.intro)}">`,
     `<link rel="canonical" href="${url}">`,
     `<link rel="icon" href="/assets/images/vayam-logo.png">`,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:title" content="${escape(c.name)} | Vayam Global Exim">`,
+    `<meta property="og:title" content="${escape(c.name)} | ${escape(business.company)}">`,
     `<meta property="og:description" content="${escape(c.intro)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:image" content="https://vayam-global.com/assets/images/${c.image}-640.webp">`,
@@ -45,14 +47,14 @@ module.exports = function renderCategory(c, categories, url) {
     `<script defer src="/Vayam-Analytics-Dashboard/integration/analytics.js"></script>`,
     `</head>`,
     `<body>`,
-    `<header><a href="/">Vayam Global Exim</a><a href="tel:+918660720580">+91 86607 20580</a><a href="mailto:info@vayam-global.com">info@vayam-global.com</a></header>`,
+    `<header><a href="/">${escape(business.company)}</a><a href="tel:${escape(telephone)}">${escape(business.phone)}</a><a href="mailto:${escape(business.email)}">${escape(business.email)}</a></header>`,
     `<main class="wrap">`,
     `<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#products">Products</a> / ${escape(c.name)}</nav>`,
     `<section class="hero" id="home"><div><span class="eyebrow">INDIAN FOOD SOURCING · BENGALURU</span>`,
     `<h1>${escape(c.name)}</h1>`,
     `<p>${escape(c.intro)}</p><a class="cta" href="/#contact" data-product="${escape(c.group)}">Discuss your requirement →</a>`,
     `</div>`,
-    `<img src="/assets/images/${c.image}-640.webp" alt="${escape(c.name)} — illustrative sourcing photograph" width="640" height="427" fetchpriority="high">`,
+    `<img src="/assets/images/${c.image}-640.webp" alt="${escape(c.name)} — illustrative sourcing photograph" width="640" height="${c.imageHeight}" fetchpriority="high">`,
     `<p class="note">Illustrative photograph; not a representation of a particular stock lot or Vayam-owned facility.</p>`,
     `</section>`,
     `<section id="products">`,
@@ -73,7 +75,7 @@ module.exports = function renderCategory(c, categories, url) {
     `</div>`,
     `<section id="contact">`,
     `<h2>Discuss sourcing for your destination</h2>`,
-    `<p>International buyers can contact Vayam in English with their product list, intended use, quantity and destination. We will work through sourcing feasibility and the next details needed for a quotation.</p><a class="cta" href="mailto:info@vayam-global.com">Email your product list</a>`,
+    `<p>International buyers can contact Vayam in English with their product list, intended use, quantity and destination. We will work through sourcing feasibility and the next details needed for a quotation.</p><a class="cta" href="mailto:${escape(business.email)}">Email your product list</a>`,
     `</section>`,
     `<section>`,
     `<h2>Explore other categories</h2>`,
@@ -81,7 +83,7 @@ module.exports = function renderCategory(c, categories, url) {
     `</section>`,
     `</main>`,
     `<footer class="wrap">`,
-    `<div class="copyright"><a href="/">Vayam Global Exim</a><a href="/privacy.html">Privacy and analytics</a><span>Bengaluru, Karnataka, India</span>`,
+    `<div class="copyright"><a href="/">${escape(business.company)}</a><a href="/privacy.html">Privacy and analytics</a><span>Bengaluru, Karnataka, India</span>`,
     `</div>`,
     `</footer>`,
     `</body>`,

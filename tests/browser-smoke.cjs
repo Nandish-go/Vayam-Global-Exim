@@ -45,6 +45,7 @@ const server = createPreview(true);
    await page.locator('#enquiry-form button[type=submit]').click();
    const handoff=await page.evaluate(()=>window.qaHandoff);
    assert.equal(new URL(handoff).hostname,'wa.me');
+   assert.equal(new URL(handoff).pathname, '/' + require('../Vayam-Development/shared/business.json').whatsapp);
    assert.ok(new URL(handoff).searchParams.get('text').includes('500 kg'));
    const events=await page.evaluate(()=>window.VayamAnalyticsPreview.events());
    assert.ok(events.some(e=>e.event==='product_interest'));

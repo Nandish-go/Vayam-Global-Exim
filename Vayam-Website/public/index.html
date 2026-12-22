@@ -8,6 +8,9 @@
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#12392b" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="assets/images/spices-640.webp 640w, assets/images/spices-1280.webp 1280w"
+        imagesizes="(max-width: 900px) 100vw, 55vw" />
   <link rel="canonical" href="https://vayam-global.com/" />
   <link rel="icon" type="image/png" href="assets/images/vayam-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/vayam-logo.png" />
@@ -515,11 +518,11 @@
           <div class="contact-list">
             <div class="contact-item">
               <strong>Email</strong>
-              <a href="mailto:info@vayam-global.com">info@vayam-global.com</a>
+              <a id="contact-email" href="mailto:info@vayam-global.com">info@vayam-global.com</a>
             </div>
             <div class="contact-item">
               <strong>WhatsApp</strong>
-              <a href="https://wa.me/918660720580" target="_blank" rel="noopener">+91 86607 20580</a>
+              <a id="contact-whatsapp" href="https://wa.me/918660720580" target="_blank" rel="noopener">+91 86607 20580</a>
             </div>
             <div class="contact-item">
               <strong>Phone</strong>

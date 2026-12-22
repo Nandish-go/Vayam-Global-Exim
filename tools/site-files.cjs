@@ -12,9 +12,17 @@ if (!slugs.every(s => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)) || new Set(slugs).si
   throw Error('Each category needs a unique URL slug.');
 }
 
+// The design studio is a separate export. Never publish an entire working directory.
+const reviewFiles = new Set(require('../Vayam-Development/tools/review-files.json'));
+for (const name of reviewFiles) {
+  if (!/^(?:[\w-]+\/)*[\w-]+\.(?:css|html|js|json|jpg|webp|png|svg|ttf|txt)$/.test(name)) {
+    throw Error('Invalid design review asset ' + name);
+  }
+}
+
 const dashboardFiles = [
   'index.html', 'style.css', 'assets/logo.png', 'sample-data.js', 'report-schema.js',
-  'report-engine.js', 'google-connector.js', 'dashboard.js'
+  'report-validation.js', 'report-engine.js', 'google-connector.js', 'dashboard-views.js', 'dashboard.js'
 ];
 const integrationFiles = [
   'analytics-config.js', 'analytics-consent.css', 'analytics.js', 'measurement-schema.js'
@@ -36,5 +44,5 @@ for (const file of [...dashboardFiles, ...integrationFiles, 'tools/responsive-ch
 }
 
 module.exports = {
-  root, website, analytics, designs, dist, categories, dashboardFiles, dashboardPath, files
+  root, website, analytics, designs, dist, categories, dashboardFiles, dashboardPath, files, reviewFiles
 };

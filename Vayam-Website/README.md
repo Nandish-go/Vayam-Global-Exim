@@ -4,6 +4,7 @@ Run `node tools/preview-main.cjs` from the repository root and visit [the local 
 
 | To change | Edit |
 | --- | --- |
+| Company information for product pages and all four previews | [business.json](../Vayam-Development/shared/business.json) |
 | Homepage copy, navigation and form fields | [public/index.html](public/index.html) |
 | Homepage layout and responsive styles | [public/assets/css/home.css](public/assets/css/home.css) |
 | Enquiry draft, mobile menu and touch feedback | [public/assets/js/home.js](public/assets/js/home.js) |
@@ -17,3 +18,9 @@ The category generator writes the five product pages and sitemap. It never rewri
 The WebP images are already included. The build preserves the public image credits at `/assets/images/SOURCES.json`. [SOURCES.json](SOURCES.json) records the source photos. The optional [image preparation script](tools/prepare-main-images.cjs) uses available original photos and can retrieve missing ones from their recorded source. It is separate from the normal build.
 
 When adding a new public asset, register it in [the release list](../tools/site-files.cjs). Keep the domain, root paths and product slugs stable for existing links.
+
+## Contact information and pictures
+
+Product pages and preview designs use the shared business details. Keep the hand-written homepage, structured data and privacy page in sync. The form takes its destinations directly from the visible email and WhatsApp links. Run both generators after a contact change, then run `node tools/verify.cjs` from the repository root.
+
+The hero preload and the visible image must have matching responsive sources and sizes. The product page height in `categories.json` describes the source at 640 pixels wide. Existing styles control the displayed crop. [Image checks](../tests/images.cjs) compare dimensions and file sizes with the published assets.

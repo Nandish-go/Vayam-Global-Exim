@@ -2,8 +2,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { Script } = require('node:vm');
 const { once } = require('node:events');
-const { files, dist, analytics, dashboardPath, dashboardFiles } = require('../tools/site-files.cjs');
+const { files, dist, analytics, dashboardPath, dashboardFiles, reviewFiles } = require('../tools/site-files.cjs');
 const { createPreview } = require('../tools/preview-main.cjs');
 
 const allFiles = fs.readdirSync(dist, {recursive:true})
@@ -17,6 +18,11 @@ for (const [url, source] of files) {
 }
 assert.equal(fs.readFileSync(path.join(dist, 'CNAME'), 'utf8').trim(), 'vayam-global.com');
 assert.ok(files.has('.nojekyll'));
+for (const name of files.keys()) {
+  if (name.endsWith('.js')) {
+    new Script(fs.readFileSync(path.join(dist, name), 'utf8'), {filename:name});
+  }
+}
 const dashboard = fs.readFileSync(path.join(analytics, 'index.html'), 'utf8');
 for (const [, file] of dashboard.matchAll(/(?:src|href)="([^"?#]+)(?:\?[^"]*)?"/g)) {
   if (/^(?:https?:|mailto:|tel:|\.\.\/)/.test(file)) continue;
@@ -41,6 +47,11 @@ async function checkPreview(studio) {
     for (const asset of dashboardFiles) await check(panel + asset + '?preview=1');
     for (const route of ['private-reports/fixture.json','.local/qa.png','tests/report-engine.cjs','docs/SETUP.md']) {
       await check(panel + route, 404);
+    }
+    if (studio) {
+      for (const asset of reviewFiles) await check('/' + asset);
+      await check('/shared/private-report.json', 404);
+      await check('/tools/review-files.json', 404);
     }
     if (!studio) await check('/Vayam-Development/classic/', 404);
   } finally {

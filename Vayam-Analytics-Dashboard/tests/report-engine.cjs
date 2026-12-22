@@ -31,5 +31,13 @@ const csv=engine.toCSV(fixture());assert.ok(csv.includes('"productInterest",""')
 const formula=fixture();formula.breakdowns.queries=[{name:'=HYPERLINK("fake")',value:1,metric:'searchClicks'}];assert.ok(engine.toCSV(formula,{type:'queries'}).includes('"\'=HYPERLINK(""fake"")"'));
 assert.throws(()=>engine.toCSV(fixture(),{type:'unknown'}));
 const legacy={schemaVersion:1,label:'Legacy example',summary:{visitors:10,visits:20,productInterest:3,handoffs:0},trend:[[1,10,0]],countries:[],sources:[],cities:[],products:[],sections:[],funnel:[]};const converted=engine.validate(legacy);assert.equal(converted.period,null);assert.equal(converted.metrics.sessions,20);assert.equal(converted.source.property,'unverified');assert.throws(()=>engine.selectPeriod(converted,'2026-10-24','2026-10-27'));
-const vm=require('node:vm'),fs=require('node:fs');const browserContext={window:{},Intl,Date};vm.runInNewContext(fs.readFileSync(require.resolve('../public/report-engine.js'),'utf8'),browserContext);assert.equal(typeof browserContext.window.VayamAnalytics.validate,'function');assert.equal(browserContext.window.VayamAnalytics.days({start:'2026-10-01',end:'2026-10-31'}),31);
+const vm = require('node:vm'), fs = require('node:fs');
+const browserContext = {window:{},Intl,Date};
+for (const script of ['report-validation.js', 'report-engine.js']) {
+  vm.runInNewContext(fs.readFileSync(require.resolve('../public/' + script),'utf8'), browserContext);
+}
+const browserEngine = browserContext.window.VayamAnalytics;
+assert.equal(browserEngine.validate, browserContext.window.VayamValidation.validate);
+assert.deepEqual(Object.keys(browserEngine), Object.keys(engine));
+assert.equal(browserEngine.days({start:'2026-10-01',end:'2026-10-31'}),31);
 console.log('Report engine passed: missing data, dates, exact periods, unique users, safe comparisons, rates, exports and legacy validation.');
