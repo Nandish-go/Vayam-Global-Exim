@@ -7,10 +7,8 @@
   <meta name="description" content="Vayam Global Exim is a Bengaluru-based B2B sourcing and export coordination business for Indian spices, rice, pulses, grains, packaged foods and buyer-specific sourcing requirements." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="theme-color" content="#12392b" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <link rel="preload" as="image" fetchpriority="high"
-        imagesrcset="assets/images/spices-640.webp 640w, assets/images/spices-1280.webp 1280w"
-        imagesizes="(max-width: 900px) 100vw, 55vw" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="preload" as="image" fetchpriority="high" href="assets/spice.webp" />
   <link rel="canonical" href="https://vayam-global.com/" />
   <link rel="icon" type="image/png" href="assets/images/vayam-logo.png" />
   <link rel="apple-touch-icon" href="assets/images/vayam-logo.png" />
@@ -30,7 +28,6 @@
   <link rel="stylesheet" href="Vayam-Analytics-Dashboard/integration/analytics-consent.css" />
   <script defer src="Vayam-Analytics-Dashboard/integration/analytics-config.js"></script>
   <script defer src="Vayam-Analytics-Dashboard/integration/measurement-schema.js"></script>
-  <script defer src="Vayam-Analytics-Dashboard/integration/analytics.js"></script>
 
   <script type="application/ld+json">
   {
@@ -61,376 +58,78 @@
   </script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://vayam-global.com/#website","url":"https://vayam-global.com/","name":"Vayam Global Exim","inLanguage":"en","publisher":{"@id":"https://vayam-global.com/#organization"}}</script>
-  <link rel="stylesheet" href="assets/css/home.css" />
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/design.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/shared.js"></script>
+  <script defer src="assets/contact.js"></script>
+  <script defer src="assets/shop.js"></script>
+  <script defer src="assets/orders.js"></script>
+  <script defer src="assets/world.js"></script>
+  <script defer src="assets/globe.js"></script>
+  <link rel="stylesheet" href="assets/refinements.css">
+  <script defer src="assets/refine.js"></script>
+  <link rel="stylesheet" href="assets/combined.css">
+  <script defer src="assets/collection.js"></script>
+  <script defer src="Vayam-Analytics-Dashboard/integration/analytics.js"></script>
 </head>
-
-<body>
-  <div class="topbar">
-    <div class="container">
-      <div class="topbar-left">
-        <span class="top-item">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
-          Bengaluru, Karnataka, India
-        </span>
-      </div>
-      <div class="topbar-right">
-        <span class="top-item">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <a href="mailto:info@vayam-global.com">info@vayam-global.com</a>
-        </span>
-        <span class="top-item">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/></svg>
-          <a href="tel:+918660720580">+91 86607 20580</a>
-        </span>
-        <span class="top-item">
-          <strong>GSTIN</strong>
-          <span>29ABCFV3594K1ZH</span>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header">
-      <a href="#home" class="brand" aria-label="Vayam Global Exim home">
-        <img src="assets/images/vayam-logo.png" alt="Vayam Global Exim logo">
-        <span>
-          <strong>Vayam Global Exim</strong>
-          <small>Indian food sourcing & export coordination</small>
-        </span>
-      </a>
-
-      <nav class="nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#quality">Quality</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#documents">Documents</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <details class="mobile-menu">
-        <summary aria-label="Open navigation">
-          <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="sr-only">Menu</span>
-        </summary>
-        <div class="panel">
-          <nav aria-label="Mobile navigation">
-            <a href="#about">About</a>
-            <a href="#products">Products</a>
-            <a href="#quality">Quality</a>
-            <a href="#process">Process</a>
-            <a href="#documents">Documents</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <div class="mobile-menu-actions">
-            <a href="mailto:info@vayam-global.com">Email us</a>
-            <a class="mobile-wa-link" href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry." target="_blank" rel="noopener">WhatsApp</a>
-          </div>
-        </div>
-      </details>
-
-      <div class="actions">
-        <a class="btn outline" href="mailto:info@vayam-global.com">Email</a>
-        <a class="btn primary" href="#contact">Request a quote</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Bengaluru, India · International B2B sourcing</div>
-
-          <h1>
-            Reliable Indian food sourcing
-            <em>for global buyers.</em>
-          </h1>
-
-          <p>
-            Vayam Global Exim coordinates sourcing of Indian spices, rice, pulses, grains and packaged foods
-            for importers, distributors, wholesalers, food-service buyers and buyer-specific programmes.
-          </p>
-
-          <div class="hero-tags">
-            <span>Whole spices</span>
-            <span>Rice & staples</span>
-            <span>Packaged foods</span>
-            <span>Private label</span>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn primary" href="#products">Explore products</a>
-            <a class="btn outline" href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry." target="_blank" rel="noopener">WhatsApp enquiry</a>
-          </div>
-        </div>
-
-        <div class="visual">
-          <div class="photo">
-            <img src="assets/images/spices-1280.webp" srcset="assets/images/spices-640.webp 640w, assets/images/spices-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 55vw" width="1280" height="853" fetchpriority="high" decoding="async" alt="Selection of Indian spices and ingredients">
-          </div>
-          <div class="brief">
-            <span>Our approach</span>
-            <strong>You tell us what you need. We source carefully, stay close to the details and keep you informed along the way.</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="snapshot">
-      <div class="container snapshot-grid">
-        <div><span>Base</span><strong>Bengaluru, India</strong></div>
-        <div><span>Core</span><strong>Indian food & spices</strong></div>
-        <div><span>Buyer</span><strong>Import · Distribution · Wholesale</strong></div>
-        <div><span>Approach</span><strong>Requirement-led sourcing</strong></div>
-      </div>
-    </div>
-
-    <section class="section about" id="about">
-      <div class="container about-grid">
-        <div class="about-copy">
-          <span class="kicker">01 · About Vayam</span>
-          <h2 class="section-heading">Built around the<em>buyer brief.</em></h2>
-          <p class="intro">
-            Vayam Global Exim is a Bengaluru-based B2B sourcing and export coordination business focused on Indian food products.
-          </p>
-          <p class="intro">
-            We begin with the buyer's requirement, then align feasible sourcing options, product expectations, packing and applicable documentation before a commercial offer is confirmed.
-          </p>
-        </div>
-
-        <div class="about-list">
-          <div class="about-row">
-            <span class="n">01</span>
-            <strong>Define the brief</strong>
-            <p>Product, form, quantity, destination, packing expectations and relevant commercial requirements establish the starting point.</p>
-          </div>
-          <div class="about-row">
-            <span class="n">02</span>
-            <strong>Coordinate sourcing</strong>
-            <p>Relevant sourcing possibilities are assessed against the requirement instead of presenting every category as continuously available.</p>
-          </div>
-          <div class="about-row">
-            <span class="n">03</span>
-            <strong>Prepare the transaction</strong>
-            <p>Product references, packaging, applicable documentation and dispatch requirements are coordinated for the specific enquiry.</p>
-          </div>
-          <div class="about-row">
-            <span class="n">04</span>
-            <strong>Stay aligned</strong>
-            <p>Buyers receive one point of coordination across enquiry, sourcing, confirmation and export-preparation stages.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="products">
-      <div class="container">
-        <div class="products-head">
-          <div>
-            <span class="kicker">02 · Product portfolio</span>
-            <h2 class="section-heading">Core sourcing<em>categories.</em></h2>
-          </div>
-          <p class="intro">
-            These are current sourcing directions. Availability, product specification, origin, supplier, packing and commercial terms are confirmed for each enquiry.
-          </p>
-        </div>
-
-        <div class="product-grid">
-          <article class="card">
-            <div class="card-image">
-              <img src="assets/images/spices-640.webp" srcset="assets/images/spices-640.webp 640w, assets/images/spices-1280.webp 1280w" sizes="(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw" width="640" height="427" loading="lazy" decoding="async" alt="Assorted Indian whole spices">
-            </div>
-            <div class="card-body">
-              <span class="label">Spices</span>
-              <h3>Whole spices, powders & masalas</h3>
-              <p>Whole spices, ground spices and spice-blend requirements assessed against product, packing and destination needs.</p>
-              <div class="chips">
-                <span>Green cardamom</span><span>Black pepper</span><span>Cumin</span><span>Coriander</span><span>Chilli</span><span>Masalas</span>
-              </div>
-              <a class="product-link" href="#contact" data-product="Whole spices, powders and masalas">Start a spice enquiry →</a>
-              <a class="product-link" href="products/indian-spices/">Category details →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-image">
-              <img src="assets/images/rice-640.webp" srcset="assets/images/rice-640.webp 640w, assets/images/rice-960.webp 960w" sizes="(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw" width="640" height="427" loading="lazy" decoding="async" alt="Rice grains">
-            </div>
-            <div class="card-body">
-              <span class="label">Staples</span>
-              <h3>Rice, pulses & grains</h3>
-              <p>Staple-food enquiries can be aligned around variety, processing direction, quantity, packaging and destination requirements.</p>
-              <div class="chips">
-                <span>Basmati</span><span>Sona Masoori</span><span>Pulses</span><span>Lentils</span><span>Millets</span><span>Flours</span>
-              </div>
-              <a class="product-link" href="#contact" data-product="Rice, pulses and grains">Start a staples enquiry →</a>
-              <a class="product-link" href="products/rice-pulses-grains/">Category details →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-image">
-              <img src="assets/images/grocery-640.webp" srcset="assets/images/grocery-640.webp 640w, assets/images/grocery-960.webp 960w" sizes="(max-width: 650px) 100vw, (max-width: 900px) 50vw, 33vw" width="640" height="480" loading="lazy" decoding="async" alt="Packaged grocery products">
-            </div>
-            <div class="card-body">
-              <span class="label">Packaged food</span>
-              <h3>Indian grocery & selected FMCG</h3>
-              <p>Selected packaged-food and grocery enquiries can be assessed against supplier readiness, shelf-life, packing and destination requirements.</p>
-              <div class="chips">
-                <span>Snacks</span><span>Pickles</span><span>Instant mixes</span><span>Ready-to-cook</span><span>Grocery</span>
-              </div>
-              <a class="product-link" href="#contact" data-product="Packaged Indian foods">Start a packaged-food enquiry →</a>
-              <a class="product-link" href="products/indian-packaged-foods/">Category details →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-image">
-              <img src="assets/images/packing-640.webp" srcset="assets/images/packing-640.webp 640w, assets/images/packing-960.webp 960w" sizes="(max-width: 650px) 100vw, 50vw" width="640" height="427" loading="lazy" decoding="async" alt="Commercial distribution boxes">
-            </div>
-            <div class="card-body">
-              <span class="label">Buyer programme</span>
-              <h3>Private label & buyer-specific packs</h3>
-              <p>Buyer-specific pack formats, labelling direction, product consolidation and repeat sourcing can be coordinated where commercially feasible.</p>
-              <div class="chips">
-                <span>Buyer branding</span><span>Pack formats</span><span>Labelling</span><span>Repeat supply</span>
-              </div>
-              <a class="product-link" href="#contact" data-product="Private label and buyer-specific packs">Discuss a buyer programme →</a>
-              <a class="product-link" href="products/private-label-food/">Category details →</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-image">
-              <img src="assets/images/warehouse-640.webp" srcset="assets/images/warehouse-640.webp 640w, assets/images/warehouse-960.webp 960w" sizes="(max-width: 650px) 100vw, 50vw" width="640" height="853" loading="lazy" decoding="async" alt="Commercial warehouse and logistics environment">
-            </div>
-            <div class="card-body">
-              <span class="label">Consolidation</span>
-              <h3>Mixed-product sourcing</h3>
-              <p>Multi-product requirements can be evaluated for commercial feasibility, minimum quantities, packing compatibility and shipment planning.</p>
-              <div class="chips">
-                <span>Multi-SKU</span><span>Wholesale</span><span>Distribution</span><span>Mixed sourcing</span>
-              </div>
-              <a class="product-link" href="#contact" data-product="Mixed-product and consolidated sourcing">Discuss a product list →</a>
-              <a class="product-link" href="products/mixed-product-sourcing/">Category details →</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="note">
-          Product names and categories indicate sourcing directions, not guaranteed stock or continuous availability. Final feasibility is confirmed against the specific enquiry.
-        </div>
-      </div>
-    </section>
-
-    <section class="section quality" id="quality">
-      <div class="container">
-        <span class="kicker">03 · Quality & documentation</span>
-        <h2 class="section-heading">The right checks. The right documents. The right shipment.</h2>
-        <p class="intro">
-          Export readiness depends on the commodity, supplier, buyer requirements and destination. We keep those transaction-specific requirements connected throughout the sourcing process.
-        </p>
-
-        <div class="quality-grid">
-          <div>
-            <span>01</span>
-            <h3>Supplier assessment</h3>
-            <p>Relevant suppliers are assessed against product, quantity, packing readiness and the specific buyer requirement.</p>
-          </div>
-          <div>
-            <span>02</span>
-            <h3>Product alignment</h3>
-            <p>Specification, reference samples, testing or supporting product records can be coordinated where applicable.</p>
-          </div>
-          <div>
-            <span>03</span>
-            <h3>Documentation</h3>
-            <p>Commercial, origin, customs, transport and product-specific documentation is aligned with the agreed transaction.</p>
-          </div>
-          <div>
-            <span>04</span>
-            <h3>Packing readiness</h3>
-            <p>Pack format, labelling direction, handling requirements and dispatch preparation are confirmed for the order.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="process">
-      <div class="container">
-        <div class="process-head">
-          <div>
-            <span class="kicker">04 · How Vayam works</span>
-            <h2 class="section-heading">From requirement<em>to export.</em></h2>
-          </div>
-          <p class="intro">
-            A practical sequence keeps product requirements, sourcing decisions, commercial confirmation and export preparation connected.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <div class="step">
-            <span class="n">01</span>
-            <h3>Requirement</h3>
-            <p>Define product, quantity, specification, destination, intended use and packing.</p>
-          </div>
-          <div class="step">
-            <span class="n">02</span>
-            <h3>Source</h3>
-            <p>Assess feasible product and supplier directions against the buyer brief.</p>
-          </div>
-          <div class="step">
-            <span class="n">03</span>
-            <h3>Verify</h3>
-            <p>Align samples, references, testing or supporting records where relevant.</p>
-          </div>
-          <div class="step">
-            <span class="n">04</span>
-            <h3>Confirm</h3>
-            <p>Fix agreed commercial terms, pack direction, quantity and order requirements.</p>
-          </div>
-          <div class="step">
-            <span class="n">05</span>
-            <h3>Export</h3>
-            <p>Coordinate applicable documents, logistics and dispatch communication.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section documents" id="documents">
-      <div class="container">
-        <span class="kicker">05 · Business identity</span>
-        <h2 class="section-heading">Verified business<em>registrations.</em></h2>
-        <p class="intro">
-          The following company registrations are confirmed. Product-, supplier-, destination- or shipment-specific documents are handled separately where applicable.
-        </p>
-
-        <div class="regs">
-          <div class="reg">
-            <span>Goods & Services Tax</span>
-            <strong>29ABCFV3594K1ZH</strong>
-            <p>GSTIN</p>
-          </div>
-          <div class="reg">
-            <span>Foreign trade</span>
-            <strong>ABCFV3594K</strong>
-            <p>Importer Exporter Code (IEC)</p>
-          </div>
-          <div class="reg">
-            <span>MSME registration</span>
-            <strong>UDYAM-KR-03-0733564</strong>
-            <p>Udyam registration</p>
-          </div>
-        </div>
-
-        <div class="address">
+<body class="v1" data-v="1"><a href="#main" class="skip">Skip to content</a><div id="site">
+<div id="top"></div><div class="ribbon"><div class="wrap"><a class="city" href="#contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg> Bengaluru, Karnataka, India</a><div class="contact-pair"><a href="mailto:info@vayam-global.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg> info@vayam-global.com</a><a href="tel:+918660720580"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> +91 86607 20580</a></div><button type="button" data-act="gst" class="gst" title="Copy GSTIN" aria-label="Copy GSTIN 29ABCFV3594K1ZH"><strong>GSTIN</strong> 29ABCFV3594K1ZH <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></button></div></div><header><div class="wrap"><a class="brand" href="#top" aria-label="Vayam Global Exim home"><span class="emblem"><img src="assets/images/logo.png" class="" alt="Vayam Global Exim logo" fetchpriority="high"></span><span>Vayam<small>Global Exim</small></span></a><nav id="nav" aria-label="Main"><a href="#products">Products</a><a href="#process">How we source</a><a href="#about">About us</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><div class="actions"><button type="button" class="circle" aria-label="Search catalogue" title="Search catalogue" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></button><button class="btn quote" data-act="brief"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg><span>Enquire</span><b data-count>0</b></button><button class="circle hamburger" data-act="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button></div></div></header><main id="main"><section class="hero" id="home"><img src="assets/spice.webp" class="scene" alt="Brass masala box, curry leaves and chillies on a banana leaf" fetchpriority="high"><div class="wrap"><div class="kicker">Indian food sourcing & export</div><h1>From India,<br><em>for your business.</em></h1><p class="lead">Source spices, grains and packaged foods with one team in Bengaluru handling suppliers, packing and export documents.</p><div class="cta"><a class="btn" href="#products">Explore products <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a> <button class="inline" data-act="brief">Request a quote <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></button></div></div><div class="spiceLayer"><div class="boxPins" aria-label="Explore the spice box"><button type="button" class="pin" aria-label="Explore Fennel seeds" data-act="detail:7" style="left:59.42915392456676%;top:22.31920199501247%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Fennel seeds</span></button><button type="button" class="pin" aria-label="Explore Green cardamom" data-act="detail:0" style="left:70.48929663608563%;top:22.31920199501247%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Green cardamom</span></button><button type="button" class="pin" aria-label="Explore Chilli powder" data-act="detail:11" style="left:53.822629969418955%;top:45.51122194513716%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Chilli powder</span></button><button type="button" class="pin" aria-label="Explore Turmeric powder" data-act="detail:10" style="left:64.88277268093782%;top:45.51122194513716%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Turmeric powder</span></button><button type="button" class="pin" aria-label="Explore Cumin seeds" data-act="detail:2" style="left:76.04485219164118%;top:45.51122194513716%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Cumin seeds</span></button><button type="button" class="pin" aria-label="Explore Coriander seeds" data-act="detail:3" style="left:59.32721712538226%;top:69.07730673316709%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Coriander seeds</span></button><button type="button" class="pin" aria-label="Explore Black pepper" data-act="detail:1" style="left:70.48929663608563%;top:69.07730673316709%"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg><span>Black pepper</span></button></div></div></section><section class="wrap section" id="products">
+ <div class="section-title"><div><div class="kicker"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg> An Indian pantry</div><h2>Explore our <em>range.</em></h2></div>
+ <div class="controlset"><button class="minor" data-act="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg> Find a product</button><button class="minor" data-act="paste"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> Paste a list</button></div></div>
+ <noscript><div class="wrap"><p>For interactive product selection, enable JavaScript. You can also browse our product guides or <a href="#contact">contact Vayam</a>.</p><ul><li><a href="products/indian-spices/">indian spices</a></li><li><a href="products/rice-pulses-grains/">rice pulses grains</a></li><li><a href="products/indian-packaged-foods/">indian packaged foods</a></li><li><a href="products/private-label-food/">private label food</a></li><li><a href="products/mixed-product-sourcing/">mixed product sourcing</a></li></ul></div></noscript><div class="range"><button type="button" class="category" data-act="group:whole" data-product="Whole spices, powders and masalas" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/cover-whole.webp" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>01 &nbsp; / &nbsp; 10 products</small><b>Whole spices</b><span>Cardamom, pepper, cumin</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button><button type="button" class="category" data-act="group:ground" data-product="Whole spices, powders and masalas" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/turmeric-powder.webp" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>02 &nbsp; / &nbsp; 5 products</small><b>Ground spices</b><span>Turmeric, chilli, coriander</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button><button type="button" class="category" data-act="group:blends" data-product="Whole spices, powders and masalas" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/sambar-style-blend-reference.jpg" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>03 &nbsp; / &nbsp; 5 products</small><b>Masalas & blends</b><span>Garam masala, sambar blends</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button><button type="button" class="category" data-act="group:staples" data-product="Rice, pulses and grains" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/basmati-rice.webp" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>04 &nbsp; / &nbsp; 4 products</small><b>Rice & staples</b><span>Basmati, pulses, millets</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button><button type="button" class="category" data-act="group:packaged" data-product="Packaged Indian foods" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/packaged-spices-masalas.webp" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>05 &nbsp; / &nbsp; 4 products</small><b>Packaged foods</b><span>Retail packs and groceries</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button><button type="button" class="category" data-act="group:private" data-product="Private label and buyer-specific packs" aria-haspopup="dialog">
+  <span class="art"><img src="assets/images/packaging-hand-photo.jpg" class="" alt="" loading="lazy"></span>
+  <span class="choice"><small>06 &nbsp; / &nbsp; 4 options</small><b>Private label</b><span>Custom packs and mixed orders</span></span>
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>
+ </button></div>
+ <div class="browseall"><button class="inline" data-act="group:all">Browse all 32 products <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div>
+</section><section id="process">
+ <div class="market"><img src="assets/market.webp" class="street" alt="Illustrated market street in southern India with spices, rice and a kolam" loading="lazy">
+  <div class="marketCopy"><div class="kicker"><svg viewBox="-50 -50 100 100" class="flower" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(30)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(60)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(90)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(120)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(150)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(180)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(210)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(240)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(270)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(300)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(330)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><circle r="8"/></svg> Bengaluru, India <svg viewBox="-50 -50 100 100" class="flower" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(30)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(60)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(90)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(120)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(150)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(180)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(210)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(240)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(270)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(300)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><path transform="rotate(330)" d="M0 -47Q-18 -26 0 -12Q18 -26 0 -47ZM0 -42Q10 -26 0 -19Q-10 -26 0 -42Z" fill-rule="evenodd"/><circle r="8"/></svg></div><h2>How we<br><em>source.</em></h2><a href="#about" class="storyJump" aria-label="See the sourcing steps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a></div>
+ </div><div class="woven" aria-hidden="true"></div>
+ <div class="wrap section steps story" id="about">
+  <div><div class="kicker">About Vayam</div><h2>One team in <em>Bengaluru.</em></h2>
+  <p>We help importers, distributors and food businesses source Indian spices, staples and packaged foods. Send us a single specification or a mixed list. We’ll work with suppliers to check grades, packing and availability.</p>
+  <span id="documents"></span><p class="registration" id="registrationsTitle">Our registrations &amp; licences</p>
+  <dl aria-labelledby="registrationsTitle"><div><dt>GSTIN</dt><dd>29ABCFV3594K1ZH</dd></div><div><dt>IEC</dt><dd>ABCFV3594K</dd></div><div><dt>Udyam</dt><dd>UDYAM-KR-03-0733564</dd></div><div><dt>FSSAI licence</dt><dd>11226998000692</dd></div><div><dt>Spices Board (RCMC)</dt><dd>CRES/SBCB/30037/2026-2027</dd></div></dl></div>
+  <div id="quality" class="folds"><div class="kicker">From your list to shipment</div><details open><summary><small>01</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> <span>Your requirement</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Tell us the product, quantity, destination and pack size. A reference sample or a target specification helps us narrow the search.</p></div></details><details ><summary><small>02</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg> <span>Supplier options</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>We check which suppliers can meet the specification, what quantities they can offer and how soon they can prepare the order.</p></div></details><details ><summary><small>03</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg> <span>Samples & checks</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Agree on the reference sample, test results or inspection you need before confirming the order. We check availability and costs first.</p></div></details><details ><summary><small>04</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" /><path d="m16 17 2 2 4-4" /><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" /><path d="M3.29 7 12 12l8.71-5" /><path d="m7.5 4.27 8.997 5.148" /></svg> <span>Packing & terms</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Confirm the price, delivery terms, label details, pack sizes and outer cartons together. For mixed orders we check whether items can travel together.</p></div></details><details ><summary><small>05</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.189V14" /><path d="M12 2v3" /><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" /><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" /><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></svg> <span>Export coordination</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>We coordinate the shipment and the agreed commercial, origin and transport documents with the parties handling the order.</p></div></details></div>
+ </div></section><section id="faq"><div class="wrap section steps support">
+ <div><div class="kicker">Buyer support</div><h2>Common <em>questions.</em></h2><p>Have a particular grade, pack size or delivery date in mind?</p><a class="whats askUs" target="_blank" rel="noopener noreferrer" href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry." aria-label="Ask us on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.366 0 7.925-3.558 7.929-7.93a7.898 7.898 0 0 0-2.326-5.607ZM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.25a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.558 6.558 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592Zm3.615-4.934c-.198-.099-1.171-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.198-.513.646-.627.775-.116.133-.232.149-.43.05-.198-.1-.836-.308-1.592-.984-.59-.525-.986-1.173-1.102-1.371-.116-.198-.013-.305.087-.404.089-.088.198-.232.297-.348.1-.116.133-.198.198-.33.066-.133.033-.249-.016-.348-.05-.1-.445-1.074-.61-1.47-.16-.389-.323-.336-.445-.342-.116-.007-.248-.007-.38-.007a.729.729 0 0 0-.529.248c-.182.198-.693.678-.693 1.654 0 .977.71 1.92.81 2.053.098.132 1.397 2.132 3.383 2.992.472.205.84.327 1.127.418.474.151.905.13 1.246.079.38-.057 1.171-.48 1.337-.943.165-.463.165-.86.116-.943-.05-.082-.182-.132-.38-.232Z"/>
+    </svg><span>Ask us on WhatsApp</span></a></div>
+ <div class="folds"><details><summary><span>Can I ask for something outside the catalogue?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Yes. Choose “Other product” in your enquiry and describe the item, intended use and approximate quantity. We’ll check whether we can source it.</p></div></details><details><summary><span>What is the minimum order?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Minimums depend on the supplier, product and pack size. Share an estimate for each line so we can check the order as a whole.</p></div></details><details><summary><span>Can I use my own label?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>We can explore retail and food-service formats. Include the pack size, destination, label language and any artwork requirements. We’ll check feasibility with the supplier.</p></div></details><details><summary><span>Can I combine products in one shipment?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Yes, you can send one list. We’ll check supplier minimums, packing compatibility and shipping costs before confirming whether consolidation makes sense.</p></div></details><details><summary><span>Can I request samples or test reports?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Let us know which checks you need. We can discuss samples, testing or supporting records where available and agree on any costs before proceeding.</p></div></details><details><summary><span>Where can you deliver?</span><span class="turn" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></span></summary><div class="answer"><p>Send your country and preferred port or city. We check the product, local import requirements, packing and transport options for that destination before quoting.</p></div></details></div>
+ </div></section><section class="section" id="enquiry" data-clarity-mask="true"><div class="wrap"><div class="section-title"><div><div class="kicker"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> Request a quote</div><h2 tabindex="-1" id="briefTitle">Your <em>enquiry.</em></h2></div><p>Review your list, add a destination and prepare one message for WhatsApp or email.</p></div>
+<div class="order-grid"><div><h3>01 &nbsp; Products & quantities</h3><div id="entries"></div>
+<div class="cta"><button class="minor" data-act="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg> Add products</button><button class="inline" data-act="paste"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> Paste a list</button><button class="inline" data-act="other">Other product</button></div></div>
+<div class="buyer"><h3>02 &nbsp; Order details</h3><label>Contact name or company <small>(optional)</small><input id="buyer" maxlength="140" autocomplete="organization" placeholder="Your name or company"></label><label>Reply email <small>(optional)</small><input type="email" id="email" maxlength="200" autocomplete="email" placeholder="name@company.com"></label><label>Delivery window and requests <small>(optional)</small><textarea id="message" rows="3" maxlength="1600" placeholder="When do you need it? Mention sample requests, labels or documents here."></textarea></label></div></div>
+</div><div class="voyage" id="destination"><div class="crossing"><img src="assets/ship.webp" class="shipArt" alt="Container ship crossing the ocean" loading="lazy"><div class="wrap"><div class="kicker"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10.189V14" /><path d="M12 2v3" /><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6" /><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76" /><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></svg> Export & delivery</div><h2>From India <br><em>to your market.</em></h2><p>Tell us your port or city. We’ll check shipping terms, packing requirements and the documents you need.</p></div></div><div class="wrap"><div class="routeBox"><div class="globeview"><canvas id="earth" tabindex="0" role="group" aria-label="Interactive globe. Choose a city marker. Drag or use arrow keys to rotate. Select a destination with the adjacent field."></canvas><div>Choose a city or drag to rotate <button class="inline" data-act="reset">Recenter</button></div></div>
+<div class="routeForm"><div class="kicker"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg> 03 &nbsp; / &nbsp; Destination</div><h3>Where should we deliver?</h3>
+<label for="port">Port or city and country</label><div class="place"><input id="port" list="ports" maxlength="100" placeholder="Enter any destination" autocomplete="off"><datalist id="ports"></datalist></div>
+<div class="shortcuts"></div><p id="route-caption" aria-live="polite"></p><small>The line illustrates your selection. We confirm the shipping route when we quote.</small></div></div>
+<div class="submitbar"><span id="subtotal" role="status"></span><button class="btn" data-act="review">Review enquiry <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button></div><p class="feedback" role="status"></p></div></div></section></main><footer id="contact"><div class="wrap"><div class="officeBrand"><a class="brand" href="#top" aria-label="Back to Vayam Global Exim"><span class="emblem"><img src="assets/images/logo.png" class="" alt="Vayam Global Exim logo" fetchpriority="high"></span><span>Vayam<small>Global Exim</small></span></a><div class="reach"><a href="mailto:info@vayam-global.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg> info@vayam-global.com</a><a href="tel:+918660720580"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> +91 86607 20580</a><a class="whats " target="_blank" rel="noopener noreferrer" href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry." aria-label="WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.366 0 7.925-3.558 7.929-7.93a7.898 7.898 0 0 0-2.326-5.607ZM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.25a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.558 6.558 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592Zm3.615-4.934c-.198-.099-1.171-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.198-.513.646-.627.775-.116.133-.232.149-.43.05-.198-.1-.836-.308-1.592-.984-.59-.525-.986-1.173-1.102-1.371-.116-.198-.013-.305.087-.404.089-.088.198-.232.297-.348.1-.116.133-.198.198-.33.066-.133.033-.249-.016-.348-.05-.1-.445-1.074-.61-1.47-.16-.389-.323-.336-.445-.342-.116-.007-.248-.007-.38-.007a.729.729 0 0 0-.529.248c-.182.198-.693.678-.693 1.654 0 .977.71 1.92.81 2.053.098.132 1.397 2.132 3.383 2.992.472.205.84.327 1.127.418.474.151.905.13 1.246.079.38-.057 1.171-.48 1.337-.943.165-.463.165-.86.116-.943-.05-.082-.182-.132-.38-.232Z"/>
+    </svg><span>WhatsApp</span></a></div></div><div class="address">
           <div class="address-copy">
             <span class="address-eyebrow">Registered office</span>
             <h3>Bengaluru, Karnataka</h3>
@@ -446,214 +145,7 @@
               allowfullscreen>
             </iframe>
           </div>
-        </div>
-
-        <p class="doc-note">
-          Certificates, testing records, phytosanitary documents, health documentation or destination-specific records are confirmed according to the commodity and transaction.
-        </p>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq">
-      <div class="container">
-        <span class="kicker">06 · Buyer questions</span>
-        <h2 class="section-heading">Frequently asked <em>questions.</em></h2>
-        <p class="intro">
-          Useful answers to the questions buyers most often have about sourcing, availability, samples, packaging, documentation, destinations and quotations.
-        </p>
-
-        <div class="faq-grid">
-          <details>
-            <summary>Can you source products that are not listed on the website?</summary>
-            <p>Yes. The website shows current sourcing directions rather than a fixed inventory. Share the product, specification if known, quantity and destination so feasibility can be assessed.</p>
-          </details>
-
-          <details>
-            <summary>Are all listed products continuously available?</summary>
-            <p>No. Availability, origin, grade, supplier and commercial terms are confirmed for each enquiry. The website should be read as a sourcing portfolio, not as live stock.</p>
-          </details>
-
-          <details>
-            <summary>What information should I send for a quotation?</summary>
-            <p>Useful starting points are product name, specification or reference if available, approximate quantity, destination country or port, preferred packaging and target delivery timing.</p>
-          </details>
-
-          <details>
-            <summary>Do you support private-label or buyer-specific packaging?</summary>
-            <p>Private-label and buyer-specific formats may be possible depending on the product, supplier capability, order quantity, packaging requirement and destination-market labelling rules.</p>
-          </details>
-
-          <details>
-            <summary>Can you handle mixed-product or consolidated enquiries?</summary>
-            <p>Yes, mixed-product requirements can be evaluated against supplier minimum quantities, packing compatibility, commercial feasibility and shipment planning.</p>
-          </details>
-
-          <details>
-            <summary>Can samples, testing or product references be arranged?</summary>
-            <p>Where relevant and commercially practical, samples, references, testing or supporting product records can be coordinated as part of the enquiry process.</p>
-          </details>
-
-          <details>
-            <summary>Which documents are provided for an export shipment?</summary>
-            <p>The document set depends on the commodity, supplier, destination and agreed transaction. Commercial, origin, customs, transport and product-specific documents are aligned accordingly.</p>
-          </details>
-
-          <details>
-            <summary>Which countries can you supply?</summary>
-            <p>International enquiries are evaluated individually. Destination feasibility depends on the product, applicable import requirements, packing, logistics and commercial conditions.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <span class="kicker">07 · Request a quote</span>
-          <h2 class="section-heading">Start with a clear<em>sourcing brief.</em></h2>
-          <p class="intro">
-            Share what you already know. Product, packaging, documentation and delivery details can be refined during follow-up.
-          </p>
-
-          <div class="contact-list">
-            <div class="contact-item">
-              <strong>Email</strong>
-              <a id="contact-email" href="mailto:info@vayam-global.com">info@vayam-global.com</a>
-            </div>
-            <div class="contact-item">
-              <strong>WhatsApp</strong>
-              <a id="contact-whatsapp" href="https://wa.me/918660720580" target="_blank" rel="noopener">+91 86607 20580</a>
-            </div>
-            <div class="contact-item">
-              <strong>Phone</strong>
-              <a href="tel:+918660720580">+91 86607 20580</a>
-            </div>
-            <div class="contact-item">
-              <strong>Location</strong>
-              <span>Bengaluru, Karnataka, India</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="rfq">
-          <form id="enquiry-form" data-clarity-mask="true">
-            <div class="form-title">
-              <span>01</span>
-              <h3>Requirement</h3>
-            </div>
-
-            <div class="form-grid">
-              <div class="field full">
-                <label for="product">Product or category <span class="req">*</span></label>
-                <input id="product" required placeholder="e.g. Green cardamom, Basmati rice, packaged foods">
-              </div>
-
-              <div class="field">
-                <label for="specification">Specification / grade</label>
-                <input id="specification" placeholder="Known parameters or reference">
-              </div>
-
-              <div class="field">
-                <label for="quantity">Quantity</label>
-                <input id="quantity" placeholder="e.g. 500 kg, 5 MT">
-              </div>
-
-              <div class="field">
-                <label for="destination">Destination</label>
-                <input id="destination" placeholder="Country / destination port">
-              </div>
-
-              <div class="field">
-                <label for="packaging">Packaging</label>
-                <input id="packaging" placeholder="Bulk, retail, private label...">
-              </div>
-
-              <div class="field full">
-                <label for="message">Additional requirements</label>
-                <textarea id="message" placeholder="Testing, documents, application, delivery timing or other useful context"></textarea>
-              </div>
-            </div>
-
-            <div class="form-title" style="margin-top:28px">
-              <span>02</span>
-              <h3>Contact</h3>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="name">Your name <span class="req">*</span></label>
-                <input id="name" required autocomplete="name" placeholder="Your name">
-              </div>
-
-              <div class="field">
-                <label for="company">Company</label>
-                <input id="company" autocomplete="organization" placeholder="Company name">
-              </div>
-
-              <div class="field full">
-                <label for="email">Business email <span class="req">*</span></label>
-                <input id="email" type="email" required autocomplete="email" placeholder="name@company.com">
-              </div>
-            </div>
-
-            <div class="rfq-actions">
-              <button class="btn green" type="submit">Send enquiry on WhatsApp</button>
-              <button class="btn outline" type="button" id="email-enquiry">Send by email</button>
-            </div>
-
-            <p class="rfq-note">
-              Product, name and business email are the only required fields. No payment information is collected through this website.
-            </p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <img src="assets/images/vayam-logo.png" alt="Vayam Global Exim logo">
-        <div>
-          <strong>Vayam Global Exim</strong>
-          <p>Indian food sourcing and export coordination from Bengaluru, Karnataka, India.</p>
-        </div>
-      </div>
-
-      <div class="footer-col">
-        <strong>Verified registrations</strong>
-        <p>GSTIN: 29ABCFV3594K1ZH</p>
-        <p>IEC: ABCFV3594K</p>
-        <p>Udyam: UDYAM-KR-03-0733564</p>
-      </div>
-
-      <div class="footer-col">
-        <strong>Contact</strong>
-        <a href="mailto:info@vayam-global.com">info@vayam-global.com</a>
-        <a href="tel:+918660720580">+91 86607 20580</a>
-        <a href="https://wa.me/918660720580" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-
-    <div class="container copyright">
-      <a href="privacy.html">Privacy &amp; analytics</a>
-      <span>© 2026 Vayam Global Exim. All rights reserved.</span>
-      <span>Product availability, specifications and transaction-specific documentation are confirmed per enquiry.</span>
-    </div>
-  </footer>
-
-  <a
-    class="wa"
-    aria-label="Open WhatsApp enquiry"
-    href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry."
-    target="_blank"
-    rel="noopener"
-  >
-    <svg viewBox="0 0 16 16" aria-hidden="true">
+        </div><div class="fine copyright"><span>© Vayam Global Exim</span><a href="credits.html" target="_blank" rel="noopener">Image credits</a><a href="privacy.html">Privacy</a><a href="#top">Back to top <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></a></div></div></footer><a class="whats wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/918660720580?text=Hello%20Vayam%20Global%20Exim%2C%20I%20would%20like%20to%20discuss%20a%20sourcing%20enquiry." aria-label="Enquire on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true">
       <path fill="currentColor" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.366 0 7.925-3.558 7.929-7.93a7.898 7.898 0 0 0-2.326-5.607ZM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.25a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.558 6.558 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592Zm3.615-4.934c-.198-.099-1.171-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.198-.513.646-.627.775-.116.133-.232.149-.43.05-.198-.1-.836-.308-1.592-.984-.59-.525-.986-1.173-1.102-1.371-.116-.198-.013-.305.087-.404.089-.088.198-.232.297-.348.1-.116.133-.198.198-.33.066-.133.033-.249-.016-.348-.05-.1-.445-1.074-.61-1.47-.16-.389-.323-.336-.445-.342-.116-.007-.248-.007-.38-.007a.729.729 0 0 0-.529.248c-.182.198-.693.678-.693 1.654 0 .977.71 1.92.81 2.053.098.132 1.397 2.132 3.383 2.992.472.205.84.327 1.127.418.474.151.905.13 1.246.079.38-.057 1.171-.48 1.337-.943.165-.463.165-.86.116-.943-.05-.082-.182-.132-.38-.232Z"/>
-    </svg>
-  </a>
-
-  <script src="assets/js/home.js"></script>
-</body>
-</html>
+    </svg><span>Enquire on WhatsApp</span></a><button class="btn" id="dock" data-act="brief" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg> My enquiry <b data-count>0</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+</div><dialog data-clarity-mask="true" aria-labelledby="modal-title" id="modal"></dialog><div role="status" id="notice" data-clarity-mask="true"></div></body></html>

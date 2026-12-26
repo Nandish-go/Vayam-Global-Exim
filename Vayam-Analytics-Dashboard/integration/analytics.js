@@ -167,6 +167,7 @@
   }
 
   function placement(element) {
+    if (element.closest('#enquiry, #modal')) return 'form';
     if (element.closest('header')) return 'header';
     if (element.closest('#home')) return 'hero';
     if (element.closest('#contact')) return 'contact';
@@ -194,7 +195,7 @@
         emit('section_view', {section: entry.target.id});
       }
     }, {rootMargin: '-20% 0px -20% 0px', threshold: 0});
-    document.querySelectorAll('main section[id]').forEach(section => {
+    document.querySelectorAll('main section[id], main #about, footer#contact').forEach(section => {
       if (sections.has(section.id)) observer.observe(section);
     });
   }
@@ -216,6 +217,14 @@
 
     document.addEventListener('click', event => {
       const target = event.target instanceof Element ? event.target : null;
+      const card = target?.closest('button[data-product]');
+      if (card) {
+        const group = products.get(card.getAttribute('data-product'));
+        if (group) emit('product_interest', {group});
+      }
+      if (target?.closest('button.full-order, button.ask')) {
+        emit('contact_handoff', {channel:'whatsapp', placement:'form'});
+      }
       const link = target?.closest('a');
       if (!link) return;
       const href = link.getAttribute('href') || '';
@@ -238,6 +247,28 @@
       }
     }, true);
 
+    // The catalogue can add rows after page load. Track only known field names and state.
+    if (document.getElementById('enquiry')) {
+      const fieldFor = el => {
+        if (!(el instanceof Element) || !el.matches('input,textarea,select') ||
+            !el.closest('#enquiry,#modal') || el.id === 'draft') return;
+        const key = el.dataset.field || el.id || (el.classList.contains('quickQty') ? 'qty' : '');
+        return ({qty:'quantity',itemQty:'quantity',spec:'specification',itemSpec:'specification',
+          name:'product',buyer:'company',email:'email',message:'message',port:'destination',paste:'product'})[key];
+      };
+      document.addEventListener('focusin', e => {
+        if (!formStarted && fieldFor(e.target)) {formStarted=true;emit('rfq_start');}
+      });
+      document.addEventListener('focusout', e => {
+        const field=fieldFor(e.target);
+        if (field) emit('rfq_field',{field,state:e.target.value.trim() ? 'filled' : 'empty'});
+      });
+      document.addEventListener('invalid', e => {
+        const field=fieldFor(e.target);
+        if (field) emit('rfq_validation',{field});
+      },true);
+      document.addEventListener('vayam:quote-ready', () => emit('rfq_prepared',{channel:'whatsapp'}));
+    }
     const form = document.getElementById('enquiry-form');
     if (form) {
       form.addEventListener('focusin', () => {

@@ -1,0 +1,238 @@
+/* The spice box, market and voyage use one type scale, paper, ink and brass accents. */
+body{--paper:#fbf9f1;--ink:#143b2b;--dark:#0f362c;--pop:#a43d12;--gold:#ffda8b;--muted:#476252;--curve:cubic-bezier(.16,.76,.32,1)}
+html{scroll-padding-bottom:85px}
+h2 em{color:var(--pop)}
+#nav a{position:relative}
+#nav a[aria-current=location]{color:var(--pop)}
+#nav a[aria-current=location]:after{content:'';position:absolute;inset:auto 0 5px;height:1px;background:currentColor}
+button.btn:active,.btn:active,.circle:active{transform:translateY(1px)}
+a.btn:hover{opacity:1}
+.hero a.btn svg,.inline svg:last-child,.btn svg:last-child{transition:transform .28s var(--curve)}
+a.btn:hover svg,.inline:hover svg:last-child,.btn:hover svg:last-child{transform:translateX(3px)}
+.pin svg,.turn svg,.pick svg{transition:transform .3s var(--curve);transform-origin:center}
+.pin:hover svg{transform:rotate(90deg)}
+.pin:active svg,.pin[aria-expanded=true] svg{transform:rotate(135deg)}
+.pin[aria-expanded=true]:before,.pin.selected:before{background:#ffdf92;box-shadow:0 0 0 5px #ffdb8455;border-color:#fff8df}
+.pin[aria-expanded=true],.pin.selected{color:#152f20}
+.pin[aria-expanded=true] span{visibility:hidden}
+.turn{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:100%;border:1px solid var(--line);transition:background .3s,color .3s,transform .28s var(--curve)}
+details[open]:not(.closing) .turn{color:var(--paper);background:var(--ink)}
+details summary svg:last-child,details[open] summary svg:last-child{margin:0;transform:none}
+details[open]:not(.closing) .turn svg{transform:rotate(135deg)}
+details:not([open]) summary:hover .turn{transform:scale(1.09)}
+details{overflow:hidden}
+details summary{gap:15px;line-height:1.35}
+summary span:first-of-type{flex:1}
+summary .turn{margin-left:auto}
+.folds .answer{overflow:hidden}
+.folds .answer p{margin:0 3vw 23px 0;max-width:60ch;color:var(--muted);opacity:1}
+.folds .kicker{color:var(--pop);margin-bottom:26px}
+dialog[open]{animation:openSheet .32s var(--curve)}
+dialog[open]::backdrop{animation:appear .24s ease}
+@keyframes openSheet{from{transform:translateX(38px);opacity:0}}
+@keyframes appear{from{opacity:0}}
+@keyframes glide{from{transform:translateY(8px);opacity:0}}
+.entry{animation:glide .32s var(--curve)}
+/* Catalogue */
+#products .section-title{margin-bottom:32px}
+#products .kicker,.story .kicker,#faq .kicker,#enquiry>.wrap .kicker{color:var(--pop)}
+/* Spice House gallery. The list opens in a separate panel. */
+.v1 .category{background:var(--ink);text-align:left}
+.v1 .category .art:after{background:linear-gradient(180deg,#07150c03 5%,#09190e12 27%,#041309a6 70%,#041309ed)}
+.category .art img{object-fit:cover;transition:transform .65s var(--curve)}
+.category[data-act="group:blends"] img{object-position:center 42%}
+.category[data-act="group:staples"] img{object-position:center 48%}
+.category[data-act="group:private"] img{object-position:center 35%}
+.category .choice b{font-family:var(--serif)}
+.v1 .category.picked>svg{background:var(--gold)}
+.category:focus-visible{outline-offset:4px}
+.category:focus-visible .art img{transform:scale(1.05)}
+.catalogue[open]{display:flex;flex-direction:column;overflow:hidden}
+.catalogue .sheetbar{flex:none;padding-block:12px}
+.catalogue .sheet{min-height:0;display:flex;flex-direction:column;flex:1;padding-block:24px 0}
+.catalogue .sheet h2{flex:none;margin:0 0 15px}
+.catalogue .summary{min-height:29px;flex:none;margin:9px 0;color:var(--muted)}
+.catalogue .searchgrid{flex:none}
+.catalogue .searchgrid input,.catalogue .searchgrid select{margin:0;height:46px;color:var(--ink);background:#fffdf7}
+.catalogue .filterText{position:relative;min-width:0;padding:0;border:0;margin:0}
+.filterText svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.catalogue .filterText input{padding-left:42px}
+#results{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;scroll-padding-block:12px;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#b3bdb3 transparent}
+#results:focus-visible{outline-offset:-2px}
+#results .row:first-child{border-top:0}
+#results .row{padding-right:7px;transition:background .22s}
+.row .inspect{min-width:0;text-align:left}
+.row .inspect img{flex:none;object-fit:cover}
+.inspect b{font-weight:600}
+.inspect b svg{display:inline;vertical-align:middle}
+.inspect:hover b{color:var(--pop)}
+.inspect small{color:var(--muted);font-weight:400}
+.row .pick{flex:none;width:108px;justify-content:center;min-height:42px;padding:8px 10px;gap:7px}
+.row .pick[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.row .pick[aria-pressed=true] svg{animation:markAdded .28s var(--curve)}
+@keyframes markAdded{from{transform:rotate(-60deg) scale(.5)}}
+.catalogue .quickQty[hidden]{display:none}
+.catalogue .quickQty{width:128px;padding:9px 10px;margin:0;background:#fffef9;animation:glide .2s ease;font-size:16px}
+.catalogue .quickQty::placeholder{font-size:14px}
+.catalogue .footline{flex:none;padding:15px 0 max(16px,env(safe-area-inset-bottom))}
+.catalogue .footline .btn{min-height:45px}
+.catalogue .footline .btn [data-count]{margin-inline:-.24em}
+.catalogue .row .pick:hover svg{transform:rotate(90deg)}
+.catalogue .row .pick[aria-pressed=true]:hover svg{transform:none}
+.catalogue .row .pick:focus-visible{outline-offset:1px}
+.catalogue #status:empty{display:none}
+.backToRange{font-size:14px}
+.emptyResults{text-align:center;padding:24px 0}
+.emptyResults .inline{margin-top:14px}
+@media(min-width:721px) and (max-width:1050px){
+ .choice>span{font-size:13px}
+}
+@media(max-width:720px){
+ .v1 .category{min-height:clamp(174px,49vw,255px)}
+ .v1 .category>svg{width:30px;height:30px;right:11px;top:11px;padding:6px}
+ .v1 .category .choice{gap:5px}
+ .v1 .category .choice small{display:block;font-size:10px;letter-spacing:.065em}
+ .v1 .category .choice b{font-size:clamp(24px,6.35vw,34px);text-wrap:balance}
+ .catalogue .sheetbar{padding:9px 5%}
+ .catalogue .sheet{padding-top:16px}
+ .catalogue .sheet h2{font-size:38px;margin-bottom:12px}
+ .catalogue .searchgrid{gap:8px}
+ .catalogue .searchgrid input,.catalogue .searchgrid select{height:42px;padding-block:7px}
+ .catalogue .summary{margin:5px 0}
+ .catalogue .row .pick{width:84px;font-size:14px;gap:5px;padding-inline:5px}
+ .catalogue .footline{gap:8px;padding-block:11px max(11px,env(safe-area-inset-bottom))}
+ .catalogue .footline .btn:not(.quote){font-size:14px;gap:3px;padding-inline:13px}
+ .catalogue .row{gap:9px}
+ #results .row{padding-right:2px}
+ .row .inspect span{overflow-wrap:anywhere}
+}
+@media(max-width:530px){
+ .catalogue .row.kept{display:grid;grid-template-columns:52px minmax(0,1fr) 84px;gap:6px 9px}
+ .row.kept .inspect{grid-column:1/3;grid-row:1}
+ .row.kept .pick{grid-column:3;grid-row:1}
+ .catalogue .quickQty{grid-column:2/-1;grid-row:2;width:100%;height:38px}
+}
+@media(max-width:360px){
+ .v1 .category{padding:10px}
+ .v1 .category .choice small{letter-spacing:0;font-size:9px}
+ .v1 .category .choice b{font-size:23px}
+ .row .inspect b svg{display:none}
+ .catalogue .footline .inline{font-size:12px}
+ .catalogue .footline .btn:not(.quote){font-size:13px;padding-inline:9px}
+ .catalogue .footline .btn svg{display:none}
+}
+@media(max-height:570px){
+ .catalogue .sheet{overflow-y:auto;flex:none;height:auto;display:block;padding-top:12px}
+ .catalogue[open]{display:block;overflow-y:auto}
+ .catalogue .sheet h2{font-size:32px;margin-bottom:10px}
+ #results{overflow:visible}
+ .catalogue .sheetbar,.catalogue .footline{padding-block:6px}
+}
+
+/* Market illustration and sourcing */
+.market{position:relative;background:#ffe5b4;isolation:isolate;text-align:center;overflow:hidden}
+.street{position:relative;aspect-ratio:1962/802;height:auto;z-index:-1}
+.marketCopy{position:absolute;top:14%;left:0;right:0;display:grid;justify-items:center;gap:1.6vw}
+.marketCopy h2{color:#483017;font-size:clamp(58px,7vw,155px);line-height:.91}
+.marketCopy .kicker{margin:0;color:#8f3415;font-size:clamp(11px,.85vw,18px)}
+.marketCopy .flower{width:1.85em}
+.storyJump{background:var(--ink);color:var(--paper);display:grid;place-items:center;width:clamp(42px,3.8vw,72px);aspect-ratio:1;border-radius:50%;box-shadow:0 2px 6px #38180717}
+.storyJump:hover{transform:translateY(4px);opacity:1}
+.woven{height:13px;border-block:2px solid #dcb06a;background:#933416 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 12'%3E%3Cpath fill='none' stroke='%23ffcb7a' d='M-9 6L0 1 9 6 18 11 27 6 36 1 45 6M-9 6L0 11 9 6 18 1 27 6 36 11 45 6M15 6l3 -2 3 2 -3 2z'/%3E%3C/svg%3E") repeat-x center/32px 10px}
+#process{background:linear-gradient(#fff0cc,var(--paper) 85%)}
+.story,.support{padding-block:clamp(54px,5.6vw,112px)}
+.story h2{max-width:8.7em}
+.story .registration{margin:38px 0 12px;font-size:14px;font-weight:600;opacity:1}
+.story dl{max-width:470px}
+.story dl dd{font-weight:500;letter-spacing:.04em}
+#faq{background:linear-gradient(96deg,#eceddd8a,#fbf9f1),var(--paper);border-block:1px solid var(--line);padding:0}
+.support h2{max-width:8em}
+.askUs{font-size:15px;color:#095734}
+.askUs svg{height:21px;width:21px}
+#enquiry{background:var(--paper);padding-bottom:0;border-top:0}
+#enquiry .section-title{align-items:center}
+#enquiry>.wrap{padding-bottom:clamp(44px,5vw,85px)}
+/* Ship art shares a single horizon with the animated globe. */
+.voyage{background:radial-gradient(ellipse at 29% 69%,#0c4042,transparent 58%),#072930;color:#fff9e9;overflow:hidden;padding-bottom:48px}
+.crossing{position:relative;isolation:isolate;min-height:35vw;padding-top:5.7vw}
+.shipArt{position:absolute;z-index:-2;inset:0;aspect-ratio:1962/802;width:100%;height:auto;mask-image:linear-gradient(black 58%,transparent 99%)}
+.crossing:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#062627b0,#082d2b00 65%)}
+.crossing h2{font-size:clamp(56px,6.1vw,125px);line-height:.99;max-width:8.8em}
+.crossing h2 em,.crossing .kicker{color:var(--gold)}
+.crossing p{max-width:min(38vw,46ch);font-size:clamp(16px,1.22vw,21px);line-height:1.5;margin-top:1.5vw}
+.voyage .routeBox{position:relative;margin:0;background:transparent;overflow:visible;gap:6%;grid-template-columns:1fr 1fr}
+.voyage .globeview{padding-top:0}
+.voyage .routeForm{padding:28px 6% 38px 0}
+.voyage .routeForm h3{font-size:clamp(34px,3.5vw,64px)}
+.voyage #earth{height:clamp(330px,30vw,553px)}
+.voyage .submitbar{border-top:1px solid #ffffff3d;padding-top:28px}
+.voyage .submitbar .btn{background:var(--gold);color:var(--ink)}
+.voyage .routeForm small,.voyage .globeview{color:#c6e5e0}
+footer{background:#0d3429;border-top:1px solid #fff3}
+#dock[hidden]{display:none}
+@media(max-width:1180px){
+ .crossing{min-height:39vw}
+}
+@media(max-width:960px){
+ .marketCopy h2{font-size:7.8vw}
+ .marketCopy{top:10%;gap:1.35vw}
+
+ .crossing h2{font-size:6.4vw}
+ .crossing p{max-width:44vw}
+ .voyage .routeBox{gap:4%}
+ .voyage .routeForm{padding-right:0}
+ .voyage #earth{height:42vw}
+ .story h2,.support h2{max-width:none}
+ .story dl,.story p{max-width:100%}
+ .story .registration{margin-top:24px}
+}
+
+@media(max-width:720px){
+ #products .section-title{margin-bottom:20px}
+ .market{padding-top:110px;background:linear-gradient(180deg,#ffe6b7,#ffdfab)}
+ .market:before{content:'';position:absolute;inset:0;background:url(market.webp) center top / auto 150%;z-index:-2;opacity:.22}
+ .street{mask-image:linear-gradient(transparent,black 18%)}
+ .marketCopy{top:26px;gap:12px}
+ .marketCopy .kicker{font-size:10px}
+ .marketCopy h2{font-size:clamp(49px,11vw,67px)}
+ .storyJump{display:none}
+ .story .registration{font-size:13px}
+ .story dl>div{gap:6px;font-size:13px}
+ .story dl dd{letter-spacing:.02em}
+ .story,.support{padding-block:44px}
+ .turn{height:34px;width:34px}
+ details summary{gap:11px;padding:18px 0}
+ .folds .answer p{font-size:15px}
+ #enquiry .section-title{align-items:start}
+ .crossing{min-height:0;padding:40px 0 52vw;background:linear-gradient(#00282a54,transparent)}
+ .shipArt{inset:auto 0 0 auto;width:100%;height:64vw;object-position:90% center;mask-image:linear-gradient(transparent,black 18%,black 68%,transparent)}
+ .crossing:before{inset:0 0 auto;height:70%;background:url(ship.webp) left center / auto 160%;opacity:.33;mask-image:linear-gradient(black,transparent)}
+ .crossing h2{font-size:clamp(48px,12vw,78px)}
+ .crossing h2 br{display:none}
+ .crossing p{max-width:min(100%,46ch);margin-top:15px;font-size:16px}
+ .voyage .routeBox{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+ .voyage .routeForm{padding:0 0 15px;order:-1}
+ .voyage .routeForm h3{margin-bottom:18px}
+ .voyage #earth{height:min(88vw,440px);width:100%}
+ .voyage .submitbar{padding:20px 50px 0 0;gap:15px;margin-top:8px}
+ .voyage .submitbar .btn{font-size:14px}
+ .voyage{padding-bottom:32px}
+ .voyage .globeview>div{padding-inline:0}
+}
+@media(max-width:390px){
+ .crossing p{position:relative;z-index:2}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Keep each identifier on a single line when space permits. */
+.story dl{container-type:inline-size}
+.story dl>div{align-items:baseline;flex-wrap:wrap;row-gap:5px}
+.story dl dd{font-variant-numeric:tabular-nums;letter-spacing:.015em;overflow-wrap:anywhere;user-select:all}
+@container (max-width:385px){
+ .story dl>div:last-child{flex-direction:column}
+}
+@container (max-width:300px){
+ .story dl>div{flex-direction:column}
+}
