@@ -25,9 +25,17 @@ for (const {slug} of categories) {
   checkLinks(slug, read(dist, 'products/' + slug + '/index.html'), ['tel:', 'mailto:']);
 }
 for (const key of ['gst', 'iec', 'udyam', 'phone', 'email']) {
-  assert.ok(home.includes('>' + business[key] + '<'), 'Check the displayed ' + key);
+  assert.ok(home.replace(/>\s+/g,'>').includes('>' + business[key] + '<'), 'Check the displayed ' + key);
 }
 const vm = require('node:vm');
+const live = {window:{}};
+vm.runInNewContext(read(dist,'assets/data.js'),live);
+const registrations = require('../Vayam-Website/registrations.json');
+assert.deepEqual(JSON.parse(JSON.stringify(live.window.catalogue.biz)),{...business,...registrations});
+for(const id of Object.values(registrations))assert.ok(home.includes('<dd>'+id+'</dd>'));
+assert.equal(live.window.catalogue.products.length,32);
+assert.match(home,/class="fine copyright"/);
+assert.doesNotMatch(home,/Preview privacy|headline review|data-opt=|noindex/i);
 const context = {window:{}};
 vm.runInNewContext(read(designs,'assets/data.js'), context);
 assert.deepEqual(JSON.parse(JSON.stringify(context.window.catalogue.biz)), business);

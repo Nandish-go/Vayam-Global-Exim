@@ -30,7 +30,14 @@ const integrationFiles = [
 const photos = ['spices', 'rice', 'warehouse', 'grocery', 'packing'].flatMap(name =>
   [640, name === 'spices' ? 1280 : 960].map(width => 'assets/images/' + name + '-' + width + '.webp')
 );
+const homeAssets = require('../Vayam-Website/home-assets.json');
+for (const name of homeAssets) {
+  if (!/^assets\/(?:(?:images|fonts)\/)?[\w-]+\.(?:js|ttf|css|jpg|webp|png|txt)$/.test(name)) {
+    throw Error('Invalid homepage asset '+name);
+  }
+}
 const businessFiles = [
+  'credits.html', ...homeAssets,
   '.nojekyll', 'CNAME', 'index.html', '404.html', 'privacy.html', 'robots.txt', 'sitemap.xml',
   'assets/css/home.css', 'assets/css/category.css', 'assets/js/home.js',
   'assets/images/vayam-logo.png', ...photos,
