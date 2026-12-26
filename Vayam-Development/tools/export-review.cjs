@@ -3,16 +3,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 
-const source = path.resolve(__dirname, '..');
-const repository = path.resolve(source, '..');
+const repository = path.resolve(__dirname, '../..');
 const destination = process.argv[2] && path.resolve(process.argv[2]);
 if (!destination || destination === repository || destination.startsWith(repository + path.sep)
     || repository.startsWith(destination + path.sep)) {
   throw new Error('Pass an absolute publishing-cache directory outside the working repository.');
 }
 const publicRoot = path.join(destination, 'dist');
-const { reviewFiles } = require('../../tools/site-files.cjs');
-const inputs = new Map([...reviewFiles].map(name => [name, path.join(source, name)]));
+const { reviewFiles, designs } = require('../../tools/site-files.cjs');
+const inputs = new Map([...reviewFiles].map(name => [name, path.join(designs, name)]));
 
 
 // Reject stale files before writing. Retain them for the owner to review.

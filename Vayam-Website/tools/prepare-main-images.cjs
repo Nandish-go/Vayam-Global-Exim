@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const sharp = require('sharp');
+const { designs } = require('../../tools/site-files.cjs');
 const root = path.resolve(__dirname, '../..');
 const destination = path.join(root, 'Vayam-Website/public/assets/images');
 const images = [
@@ -14,7 +15,7 @@ const images = [
 (async () => {
   const manifest = [];
   for (const [name,id,widths] of images) {
-    const local = path.join(root,'Vayam-Development/assets/images', 'main-'+name+'.jpg');
+    const local = path.join(designs, 'assets/images', 'main-'+name+'.jpg');
     const source = 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1400&q=88';
     let input;
     if (fs.existsSync(local)) input = fs.readFileSync(local);

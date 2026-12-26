@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - 'codex/vayam-*'
-      - 'vayam-dev-four-candidates'
   workflow_dispatch:
 
 permissions:

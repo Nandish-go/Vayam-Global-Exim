@@ -53,7 +53,9 @@ async function checkPreview(studio) {
       await check('/shared/private-report.json', 404);
       await check('/tools/review-files.json', 404);
     }
-    if (!studio) await check('/Vayam-Development/01.html', 404);
+    for (const name of ['/Vayam-Development/01.html','/Vayam-Development/round-3/01.html','/Vayam-Website/business.json','/business.json']) {
+      await check(name, 404);
+    }
   } finally {
     server.close();
   }

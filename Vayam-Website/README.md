@@ -4,7 +4,7 @@ Run `node tools/preview-main.cjs` from the repository root and visit [the local 
 
 | To change | Edit |
 | --- | --- |
-| Company information for product pages and all four previews | [business.json](../Vayam-Development/shared/business.json) |
+| Company information for product pages | [business.json](business.json) |
 | Homepage copy, navigation and form fields | [public/index.html](public/index.html) |
 | Homepage layout and responsive styles | [public/assets/css/home.css](public/assets/css/home.css) |
 | Enquiry draft, mobile menu and touch feedback | [public/assets/js/home.js](public/assets/js/home.js) |
@@ -21,6 +21,6 @@ When adding a new public asset, register it in [the release list](../tools/site-
 
 ## Contact information and pictures
 
-Product pages and preview designs use the shared business details. Keep the hand-written homepage, structured data and privacy page in sync. The form takes its destinations directly from the visible email and WhatsApp links. Run both generators after a contact change, then run `node tools/verify.cjs` from the repository root.
+Product pages read business.json. The review has a separate snapshot of the same details. Keep the hand-written homepage, structured data and privacy page in sync. The form takes its destinations directly from the visible email and WhatsApp links. After a contact change, update the review contact fields, rebuild the product pages and run `node tools/verify.cjs` from the repository root.
 
 The hero preload and the visible image must have matching responsive sources and sizes. The product page height in `categories.json` describes the source at 640 pixels wide. Existing styles control the displayed crop. [Image checks](../tests/images.cjs) compare dimensions and file sizes with the published assets.

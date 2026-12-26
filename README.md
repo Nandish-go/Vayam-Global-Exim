@@ -9,8 +9,8 @@ This branch is the editable source for the [business site](https://vayam-global.
 | Edit the business site and enquiry form | [Vayam-Website](Vayam-Website/README.md) |
 | Edit product descriptions, examples and questions | [categories.json](Vayam-Website/categories.json) |
 | Work on reports, charts, Google imports or consent | [Vayam-Analytics-Dashboard](Vayam-Analytics-Dashboard/README.md) |
-| View Spice House, Market Day, Global Trade and The Western Ghats | [Vayam-Development](Vayam-Development/README.md) |
-| Check company contact details across public pages and previews | [Business details](Vayam-Development/shared/business.json) and [consistency tests](tests/business.cjs) |
+| View Spice House, Market Day, Global Trade and The Western Ghats | [Round 3 finalists](Vayam-Development/round-3/) · [Preview instructions](Vayam-Development/README.md) |
+| Check company contact details across public pages and previews | [Business details](Vayam-Website/business.json) and [consistency tests](tests/business.cjs) |
 | Change how files map to public URLs | [tools/site-files.cjs](tools/site-files.cjs) |
 | Run integration checks across the projects | [tests](tests/) and [tools/verify.cjs](tools/verify.cjs) |
 
@@ -49,4 +49,9 @@ The [four-design review](https://vayam-design-review-r3-op8o5e.nandish072.chatgp
 
 ## History
 
-The current four concepts are pinned at the `finalists/round-3` tag. The GitHub Pages baseline at `845444c` is tagged `baseline/live-before-combined`. Earlier concepts are recoverable from the parent of the finalist commit. Keep design-only files off `main`.
+| Saved version | Contents |
+| --- | --- |
+| [Live baseline](https://github.com/Nandish-go/Vayam-Global-Exim/tree/845444c97b0dd41939e0155ede039925f58b6c11) | Business website and Analytics Studio before the combined design |
+| [Four finalists](https://github.com/Nandish-go/Vayam-Global-Exim/tree/231bfe6056c5f0477c110ac1451aa10afa938fd0/Vayam-Development) | Round 3 gallery with all four original designs |
+
+These links point to fixed commits. Keep previews on the source branch.

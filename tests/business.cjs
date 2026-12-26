@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {dist, designs, categories} = require('../tools/site-files.cjs');
-const business = require('../Vayam-Development/shared/business.json');
+const business = require('../Vayam-Website/business.json');
 const read = (root, name) => fs.readFileSync(path.join(root, name), 'utf8');
 const destinations = {
   'mailto:': business.email,

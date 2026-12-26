@@ -10,7 +10,7 @@ for(const change of [r=>r.cities.push(null),r=>r.summary.visitors=-1,r=>r.summar
 assert.equal((html.match(/<h1(?:\s[^>]*)?>/g)||[]).length,1);
 const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 assert.equal(schema['@id'],'https://vayam-global.com/#organization');
-const business = require('../Vayam-Development/shared/business.json');
+const business = require('../Vayam-Website/business.json');
 assert.equal(schema.telephone, business.phone.replaceAll(' ', ''));
 assert.equal(schema.name, business.company);
 assert.equal(schema.email, business.email);

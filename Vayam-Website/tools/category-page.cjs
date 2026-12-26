@@ -1,5 +1,5 @@
 // Business copy lives in categories.json. This template renders one product page.
-const business = require('../../Vayam-Development/shared/business.json');
+const business = require('../business.json');
 const telephone = business.phone.replaceAll(' ', '');
 const escape = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 

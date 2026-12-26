@@ -9,6 +9,10 @@ const pages=['01','02','03','08'];
 const allowed=name=>assert.ok(reviewFiles.has(name),'Missing review file '+name);
 const manifest=require('../tools/review-files.json');
 assert.equal(new Set(manifest).size,manifest.length);
+const actual=fs.readdirSync(designs,{recursive:true,withFileTypes:true})
+  .filter(entry=>!entry.isDirectory())
+  .map(entry=>path.relative(designs,path.join(entry.parentPath,entry.name)).split(path.sep).join('/'));
+assert.deepEqual(actual.sort(),[...reviewFiles].sort(),'Keep only the review files in the Round 3 archive.');
 assert.deepEqual(manifest.filter(n=>n.endsWith('.html')).sort(),[...pages.map(id=>id+'.html'),'credits.html','index.html']);
 for(const name of reviewFiles){
   const file=path.join(designs,name);
@@ -32,7 +36,7 @@ const context={window:{}};
 vm.runInNewContext(read('assets/data.js'),context);
 const {products,biz}=JSON.parse(JSON.stringify(context.window.catalogue));
 assert.deepEqual(products.map(p=>p.id),require('./catalogue-ids.json'));
-assert.deepEqual(biz,require('../shared/business.json'));
+assert.deepEqual(biz,require('../../Vayam-Website/business.json'));
 for(const p of products)allowed('assets/'+p.image);
 for(const id of pages){
   const html=read(id+'.html');
