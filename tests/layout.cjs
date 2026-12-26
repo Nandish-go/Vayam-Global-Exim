@@ -53,7 +53,7 @@ async function checkPreview(studio) {
       await check('/shared/private-report.json', 404);
       await check('/tools/review-files.json', 404);
     }
-    if (!studio) await check('/Vayam-Development/classic/', 404);
+    if (!studio) await check('/Vayam-Development/01.html', 404);
   } finally {
     server.close();
   }

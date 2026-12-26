@@ -14,7 +14,7 @@ const images = [
 (async () => {
   const manifest = [];
   for (const [name,id,widths] of images) {
-    const local = path.join(root,'Vayam-Development/shared/images', 'main-'+name+'.jpg');
+    const local = path.join(root,'Vayam-Development/assets/images', 'main-'+name+'.jpg');
     const source = 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=1400&q=88';
     let input;
     if (fs.existsSync(local)) input = fs.readFileSync(local);

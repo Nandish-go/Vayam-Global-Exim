@@ -27,10 +27,11 @@ for (const {slug} of categories) {
 for (const key of ['gst', 'iec', 'udyam', 'phone', 'email']) {
   assert.ok(home.includes('>' + business[key] + '<'), 'Check the displayed ' + key);
 }
-assert.equal(read(designs, 'shared/business.js').trim(),
-  'window.VAYAM_BUSINESS = ' + JSON.stringify(business) + ';',
-  'Regenerate the designs using node Vayam-Development/tools/build.cjs');
-for (const variant of ['classic', 'refined', 'signature', 'trade']) {
-  checkLinks(variant, read(designs, variant + '/index.html'), Object.keys(destinations));
+const vm = require('node:vm');
+const context = {window:{}};
+vm.runInNewContext(read(designs,'assets/data.js'), context);
+assert.deepEqual(JSON.parse(JSON.stringify(context.window.catalogue.biz)), business);
+for (const variant of ['01','02','03','08']) {
+  assert.match(read(designs, variant + '.html'), /src="assets\/data\.js"/);
 }
-console.log('Contact destinations agree across the public pages and four design previews.');
+console.log('Public pages and preview catalogue match the company record.');

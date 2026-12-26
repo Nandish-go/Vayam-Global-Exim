@@ -9,7 +9,7 @@ This branch is the editable source for the [business site](https://vayam-global.
 | Edit the business site and enquiry form | [Vayam-Website](Vayam-Website/README.md) |
 | Edit product descriptions, examples and questions | [categories.json](Vayam-Website/categories.json) |
 | Work on reports, charts, Google imports or consent | [Vayam-Analytics-Dashboard](Vayam-Analytics-Dashboard/README.md) |
-| Compare Classic, Refined, Signature and Trade | [Vayam-Development](Vayam-Development/README.md) |
+| View Spice House, Market Day, Global Trade and The Western Ghats | [Vayam-Development](Vayam-Development/README.md) |
 | Check company contact details across public pages and previews | [Business details](Vayam-Development/shared/business.json) and [consistency tests](tests/business.cjs) |
 | Change how files map to public URLs | [tools/site-files.cjs](tools/site-files.cjs) |
 | Run integration checks across the projects | [tests](tests/) and [tools/verify.cjs](tools/verify.cjs) |
@@ -26,7 +26,7 @@ Run these commands from the repository root or use the corresponding VS Code tas
 | --- | --- |
 | `node tools/preview-main.cjs` | [Website](http://127.0.0.1:8771/) and [Analytics Studio](http://127.0.0.1:8771/Vayam-Analytics-Dashboard/) |
 | `node Vayam-Development/preview.cjs` | [Design studio](http://127.0.0.1:8770/), [current website](http://127.0.0.1:8770/current/) and [dashboard](http://127.0.0.1:8770/dashboard/) |
-| `node Vayam-Development/tools/build.cjs` | Regenerate the four designs after editing the studio source |
+| `node Vayam-Development/tests/verify.cjs` | Verify the archived Round 3 review and its assets |
 | `node tools/build.cjs` | Regenerate product pages and sitemap, then stage the public website in ignored `dist/` |
 | `node tools/verify.cjs` | Check generated pages, public routes, report handling, consent and design integrity |
 | `node tools/verify.cjs --browser` | Include offline browser checks with synthetic data and intercepted provider requests |
@@ -45,8 +45,8 @@ This repository uses a source branch and a flat publishing branch. **Do not merg
 
 For a website release, inspect the verified contents of `dist/` and compare them against the current published tree. Use those files as the website payload at the root of the publishing branch. Keep repository-only metadata such as the branch README separate. Review obsolete paths and the resulting diff before publishing. The build and tests never update GitHub or the hosted review.
 
-The [four-design review](https://vayam-four-design-review.nandish072.chatgpt.site/) is a separate snapshot. [Review export instructions](Vayam-Development/SHARING.md) cover that workflow. Direct Google access still depends on the authorised account. The offline checks do not request visitor reports.
+The [four-design review](https://vayam-design-review-r3-op8o5e.nandish072.chatgpt.site/) is a separate snapshot. [Review export instructions](Vayam-Development/SHARING.md) cover that workflow. Direct Google access still depends on the authorised account. The offline checks do not request visitor reports.
 
 ## History
 
-The original development layout remains on `vayam-dev-four-candidates`. The previous production backup is `backup-live-v4-5`. The original comparison source is in `Vayam-Development/baseline/`. Historical checkpoints keep their original commands and dates. Use the current commands above for this layout.
+The current four concepts are pinned at the `finalists/round-3` tag. The GitHub Pages baseline at `845444c` is tagged `baseline/live-before-combined`. Earlier concepts are recoverable from the parent of the finalist commit. Keep design-only files off `main`.

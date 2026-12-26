@@ -11,9 +11,9 @@ if (!destination || destination === repository || destination.startsWith(reposit
   throw new Error('Pass an absolute publishing-cache directory outside the working repository.');
 }
 const publicRoot = path.join(destination, 'dist');
-const { analytics, dashboardFiles, reviewFiles } = require('../../tools/site-files.cjs');
+const { reviewFiles } = require('../../tools/site-files.cjs');
 const inputs = new Map([...reviewFiles].map(name => [name, path.join(source, name)]));
-for (const name of dashboardFiles) inputs.set('dashboard/' + name, path.join(analytics, name));
+
 
 // Reject stale files before writing. Retain them for the owner to review.
 fs.mkdirSync(publicRoot, {recursive:true});
@@ -34,8 +34,6 @@ for (const [name, file] of inputs) {
   fs.copyFileSync(file, target);
 }
 const count = inputs.size;
-const studio = path.join(publicRoot,'index.html');
-fs.writeFileSync(studio,fs.readFileSync(studio,'utf8').replace('Local development collection','Shared design review'),'utf8');
 fs.writeFileSync(path.join(publicRoot,'robots.txt'),'User-agent: *\nAllow: /\n# HTML pages carry noindex; crawlers must read that directive.\n','utf8');
 fs.mkdirSync(path.join(destination,'.openai'), {recursive: true});
 const manifestFile = path.join(destination,'.openai','hosting.json');
@@ -46,6 +44,6 @@ const commit = execFileSync('git',['rev-parse','HEAD'],{cwd:repository,encoding:
 fs.writeFileSync(path.join(destination,'README.md'),
   '# Vayam shared design review\n\nGenerated from the single working repository at '+repository+
   ', source commit '+commit+'.\n\nThis is a publishing snapshot, not an additional development checkout. '+
-  'Only the review pages, four candidates, baseline, shared public assets and dashboard interface are included. Private reports are excluded. '+
+  'Only the review pages, four finalists and shared public assets are included. Private reports are excluded. '+
   'Analytics remains disabled. No GitHub push or production website change is made by the exporter.\n','utf8');
 console.log(JSON.stringify({publishing_cache:destination,static_directory:publicRoot,files:count,source_commit:commit}));

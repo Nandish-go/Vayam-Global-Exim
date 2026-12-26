@@ -52,11 +52,11 @@
       "problemMatcher": []
     },
     {
-      "label": "Vayam: Rebuild design previews",
+      "label": "Vayam: Verify design previews",
       "type": "process",
       "command": "node",
       "args": [
-        "Vayam-Development/tools/build.cjs"
+        "Vayam-Development/tests/verify.cjs"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
